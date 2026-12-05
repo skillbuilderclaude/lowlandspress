@@ -132,6 +132,22 @@
 a:hover > .pijl{ opacity:1; }
 .primary .pijl{ opacity:.9; margin-left:.55em; }
 
+/* ---- bericht bij deel 7 ---- */
+.nieuws{
+  max-width:1040px; margin:0 auto 90px; padding:40px clamp(20px,4vw,48px) 0;
+  border-top:1px solid var(--line);
+}
+.nieuws h2{
+  font-family:var(--font-serif),Georgia,serif; letter-spacing:-.025em;
+  margin:18px 0 16px; font-size:clamp(28px,4vw,42px); font-weight:600; line-height:1.08;
+  max-width:700px;
+}
+.nieuws > p{
+  color:#bcc1bf; max-width:620px; margin:0 0 26px;
+  font-family:var(--font-serif),Georgia,serif; font-size:clamp(17px,2vw,20px); line-height:1.5;
+}
+.nieuws .primary{ width:auto; display:inline-flex; }
+
 /* ---- recensieverzoek ---- */
 .recensie{
   max-width:1040px; margin:0 auto 90px; padding:0 clamp(20px,4vw,48px);

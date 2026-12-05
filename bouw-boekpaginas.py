@@ -57,6 +57,14 @@ W = {
 }
 
 
+def kort(s, n=250):
+    """Knipt een omschrijving af op een woordgrens, met een beletselteken, nooit midden in een woord."""
+    s = ' '.join(s.split())
+    if len(s) <= n:
+        return s
+    return s[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
 def e(s):
     return H.escape(str(s), quote=True)
 
@@ -207,12 +215,12 @@ def bouw(n, taal):
 
     doc = f'''<!DOCTYPE html><html lang="{taal}"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="stylesheet" href="{voor}css/site.css"/><link rel="stylesheet" href="{voor}css/aanpassingen.css?v=9"/>
+<link rel="stylesheet" href="{voor}css/site.css"/><link rel="stylesheet" href="{voor}css/aanpassingen.css?v=10"/>
 <title>{e(titel)} | C.M.R. Thorne | Lowlands Press</title>
-<meta name="description" content="{e(oms[:250])}"/>
+<meta name="description" content="{e(kort(oms))}"/>
 <meta name="robots" content="index, follow"/>
 <meta property="og:title" content="{e(titel)} | C.M.R. Thorne"/>
-<meta property="og:description" content="{e(oms[:250])}"/>
+<meta property="og:description" content="{e(kort(oms))}"/>
 <meta property="og:url" content="{url}"/><meta property="og:type" content="book"/>
 <meta property="og:site_name" content="Lowlands Press"/><meta property="og:locale" content="{LOCALE[taal]}"/>
 <meta property="og:image" content="{social_image}"/>

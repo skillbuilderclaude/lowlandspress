@@ -112,6 +112,43 @@ RECENSIE = {
 }
 
 
+# ---- bericht bij deel 7: aanmelden per mail, geen mailingdienst (zie privacyverklaring) ----
+ADRES = 'info@lowlandspress.com'
+NIEUWS = {
+ 'nl': ('DEEL ZEVEN', 'Als eerste weten wanneer Ze Zag Hem Rennen verschijnt?',
+        'Stuur een mail met het onderwerp ‘Deel 7’. U krijgt één bericht zodra het boek te koop '
+        'is, en daarna alleen bij een volgend deel. Afmelden kan met één mail.',
+        'Mail ‘Deel 7’', 'Deel 7',
+        'Graag een bericht als Ze Zag Hem Rennen verschijnt.'),
+ 'en': ('BOOK SEVEN', 'Want to know first when She Saw Him Run comes out?',
+        'Send an email with the subject ‘Book 7’. You get one message when the book goes on '
+        'sale, and after that only when the next one does. One email takes you off the list.',
+        'Email ‘Book 7’', 'Book 7',
+        'Please let me know when She Saw Him Run comes out.'),
+ 'de': ('BAND SIEBEN', 'Als Erste erfahren, wann Sie sah ihn rennen erscheint?',
+        'Schicken Sie eine E-Mail mit dem Betreff „Band 7“. Sie erhalten eine Nachricht, sobald das '
+        'Buch erhältlich ist, und danach nur beim nächsten Band. Abmelden geht mit einer E-Mail.',
+        'E-Mail „Band 7“', 'Band 7',
+        'Bitte benachrichtigen Sie mich, wenn Sie sah ihn rennen erscheint.'),
+ 'es': ('LIBRO SIETE', '¿Quieres saber antes que nadie cuándo sale Ella lo vio correr?',
+        'Envía un correo con el asunto «Libro 7». Recibirás un único aviso cuando el libro esté a la '
+        'venta, y después solo con el siguiente. Para darte de baja basta un correo.',
+        'Escribe «Libro 7»', 'Libro 7',
+        'Avisadme cuando salga Ella lo vio correr, por favor.'),
+}
+
+
+def nieuwsblok(taal):
+    """Aanmelding voor bericht bij deel 7, als mailto-link met vast onderwerp."""
+    from urllib.parse import quote
+    eyebrow, kop, tekst, knop, onderwerp, body = NIEUWS[taal]
+    href = 'mailto:%s?subject=%s&body=%s' % (ADRES, quote(onderwerp), quote(body))
+    return ('<section class="nieuws" id="nieuws" aria-labelledby="nieuws-titel">'
+            '<div class="eyebrow">%s</div><h2 id="nieuws-titel">%s</h2><p>%s</p>'
+            '<a class="primary" href="%s">%s</a></section>'
+            % (e(eyebrow), e(kop), e(tekst), e(href), e(knop)))
+
+
 def recensieblok(taal):
     """Sectie met het recensieverzoek plus een directe recensielink per editie."""
     eyebrow, kop, tekst, label = RECENSIE[taal]
@@ -296,6 +333,11 @@ def bouw(taal):
     h = h[:a] + h[b:]                                   # oude plek leeghalen
     j = h.find('<section class="shelf"')
     h = h[:j] + feiten + ('<p class="kiesboek">%s</p>' % e(ui['heroSub'])) + h[j:]
+
+    # bericht bij deel 7, direct na de boekenplank
+    j = h.find('<section class="series-note"')
+    j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
+    h = h[:j] + nieuwsblok(taal) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
