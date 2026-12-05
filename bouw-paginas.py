@@ -57,7 +57,7 @@ def schrijf(taal, index, titel, oms, eyebrow, kop, body, schema=None):
     alt += '<link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASIS, NAMEN['nl'][index])
     doc = f'''<!DOCTYPE html><html lang="{taal}"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="stylesheet" href="{voor}css/site.css"/><link rel="stylesheet" href="{voor}css/aanpassingen.css?v=9"/>
+<link rel="stylesheet" href="{voor}css/site.css"/><link rel="stylesheet" href="{voor}css/aanpassingen.css?v=10"/>
 <title>{e(titel)}</title>
 <meta name="description" content="{e(oms)}"/>
 <meta name="robots" content="index, follow"/>
@@ -171,7 +171,12 @@ affiliate- of volgparameters aan de links toegevoegd.</p>
 <h2>E-mail</h2>
 <p>Stuurt u ons een bericht, dan bewaren wij dat bericht en uw e-mailadres zolang dat nodig is
 om uw vraag af te handelen, en daarna voor de administratie zolang de wet dat vereist. Wij
-gebruiken uw adres niet voor een nieuwsbrief en geven het niet door.</p>
+geven uw adres niet door.</p>
+<h2>Bericht bij een nieuw deel</h2>
+<p>Mailt u ons met het verzoek om bericht als er een nieuw deel verschijnt, dan zetten wij uw
+e-mailadres op een lijst die alleen daarvoor wordt gebruikt. U krijgt een bericht per nieuw
+deel en verder niets. De lijst staat bij de uitgeverij zelf, niet bij een mailingdienst. Een
+mail met &lsquo;afmelden&rsquo; is genoeg om eraf te gaan; dan wissen wij uw adres.</p>
 <h2>Uw rechten</h2>
 <p>U kunt vragen welke gegevens wij van u hebben, ze laten corrigeren of laten verwijderen.
 Een verzoek kan naar <a href="mailto:info@lowlandspress.com">info@lowlandspress.com</a>.
@@ -179,7 +184,7 @@ Komt u er met ons niet uit, dan kunt u een klacht indienen bij de Autoriteit
 Persoonsgegevens.</p>
 <h2>Verwerkingsverantwoordelijke</h2>
 <p>Lowlands Press, KvK 52231895, Klundert, Nederland.</p>
-<p class="klein">Versie 1 november 2026.</p>
+<p class="klein">Versie 5 december 2026.</p>
 '''),
  'voorwaarden': ('Voorwaarden | Lowlands Press',
   'Gebruiksvoorwaarden van lowlandspress.com, auteursrecht, voorbehoud tekst- en datamining en aansprakelijkheid.',
@@ -313,7 +318,12 @@ added to the links.</p>
 <h2>Email</h2>
 <p>If you write to us, we keep your message and your email address for as long as it takes to
 deal with your question, and after that for our records for as long as the law requires. We do
-not use your address for a newsletter and we do not pass it on.</p>
+not pass your address on.</p>
+<h2>New-book notice</h2>
+<p>If you email us asking to hear when a new book comes out, we put your email address on a list
+used for that alone. You get one message per new book and nothing else. The list is kept by the
+publisher itself, not by a mailing service. An email saying &lsquo;unsubscribe&rsquo; is enough to be
+taken off; we then delete your address.</p>
 <h2>Your rights</h2>
 <p>You may ask what data we hold about you, have it corrected, or have it deleted. Write to
 <a href="mailto:info@lowlandspress.com">info@lowlandspress.com</a>. If we cannot resolve
@@ -321,7 +331,7 @@ it between us, you may complain to the Dutch Data Protection Authority (Autorite
 Persoonsgegevens).</p>
 <h2>Controller</h2>
 <p>Lowlands Press, Chamber of Commerce 52231895, Klundert, the Netherlands.</p>
-<p class="klein">Version 1 November 2026.</p>
+<p class="klein">Version 5 December 2026.</p>
 '''),
  'voorwaarden': ('Terms | Lowlands Press',
   'Terms of use for lowlandspress.com: copyright, text and data mining reservation and liability.',
@@ -456,8 +466,12 @@ Daten über Sie, und den Links werden keine Affiliate- oder Tracking-Parameter a
 <h2>E-Mail</h2>
 <p>Wenn Sie uns schreiben, bewahren wir Ihre Nachricht und Ihre E-Mail-Adresse so lange auf, wie
 es zur Bearbeitung Ihrer Frage nötig ist, und danach für die Buchhaltung so lange, wie das
-Gesetz es verlangt. Wir nutzen Ihre Adresse nicht für einen Newsletter und geben sie nicht
-weiter.</p>
+Gesetz es verlangt. Wir geben Ihre Adresse nicht weiter.</p>
+<h2>Nachricht bei einem neuen Band</h2>
+<p>Bitten Sie uns per E-Mail um Nachricht, wenn ein neuer Band erscheint, nehmen wir Ihre
+E-Mail-Adresse in eine Liste auf, die nur dafür genutzt wird. Sie erhalten eine Nachricht pro
+neuem Band und sonst nichts. Die Liste führt der Verlag selbst, nicht ein Versanddienst. Eine
+E-Mail mit &bdquo;abmelden&ldquo; genügt; dann löschen wir Ihre Adresse.</p>
 <h2>Ihre Rechte</h2>
 <p>Sie können Auskunft über die zu Ihnen gespeicherten Daten verlangen, sie berichtigen oder
 löschen lassen. Schreiben Sie an
@@ -467,7 +481,7 @@ beschweren; als Betroffener in Deutschland steht Ihnen auch Ihre örtliche Aufsi
 offen.</p>
 <h2>Verantwortlicher</h2>
 <p>Lowlands Press, Handelsregister (KvK) 52231895, Klundert, Niederlande.</p>
-<p class="klein">Stand 1. November 2026.</p>
+<p class="klein">Stand 5. Dezember 2026.</p>
 '''),
  'voorwaarden': ('Nutzungsbedingungen | Lowlands Press',
   'Nutzungsbedingungen für lowlandspress.com: Urheberrecht, Vorbehalt für Text- und Data-Mining und Haftung.',
@@ -602,8 +616,13 @@ esa tienda. Lowlands Press no recibe datos tuyos de esas tiendas, y a los enlace
 añade ningún parámetro de afiliación o de seguimiento.</p>
 <h2>Correo</h2>
 <p>Si nos escribes, conservamos tu mensaje y tu dirección el tiempo necesario para atender tu
-consulta y, después, para la contabilidad durante el plazo que marque la ley. No usamos tu
-dirección para ningún boletín y no la cedemos.</p>
+consulta y, después, para la contabilidad durante el plazo que marque la ley. No cedemos tu
+dirección.</p>
+<h2>Aviso de un nuevo libro</h2>
+<p>Si nos escribes pidiendo que te avisemos cuando salga un nuevo libro, añadimos tu dirección a
+una lista que solo se usa para eso. Recibes un mensaje por cada libro nuevo y nada más. La lista
+la guarda la propia editorial, no un servicio de envíos. Basta un correo con &laquo;baja&raquo; para
+salir de ella; entonces borramos tu dirección.</p>
 <h2>Tus derechos</h2>
 <p>Puedes pedir qué datos tenemos sobre ti, corregirlos o suprimirlos. Escribe a
 <a href="mailto:info@lowlandspress.com">info@lowlandspress.com</a>. Si no llegamos a un
@@ -611,7 +630,7 @@ acuerdo, puedes reclamar ante la autoridad neerlandesa de protección de datos (
 Persoonsgegevens) o ante la autoridad de tu país.</p>
 <h2>Responsable del tratamiento</h2>
 <p>Lowlands Press, Registro Mercantil (KvK) 52231895, Klundert, Países Bajos.</p>
-<p class="klein">Versión del 1 de noviembre de 2026.</p>
+<p class="klein">Versión del 5 de diciembre de 2026.</p>
 '''),
  'voorwaarden': ('Condiciones | Lowlands Press',
   'Condiciones de uso de lowlandspress.com: derechos de autor, reserva de minería de textos y datos y responsabilidad.',
