@@ -21,14 +21,14 @@ BOEKEN = BOEKEN + [{'n': 7}]
 # ---- deel 7: aangekondigd, staat niet in _teksten.json ----
 EXTRA = {
  7: {'omslag': None, 'status': 'voorbereiding',
-     'nl': ('Poorttijd', 'Een schoolpasje registreerde wie er die middag naar binnen ging. Haar eigen scan staat op het verkeerde uur.',
+     'nl': ('Ze Zag Hem Rennen', 'Een schoolpasje registreerde wie er die middag naar binnen ging. Haar eigen scan staat op het verkeerde uur.',
             'Deel zeven wordt geschreven. Verschijningsdatum nog niet bekend.'),
-     'en': ('Poorttijd', 'A school pass logged who went in that afternoon. Her own scan is at the wrong hour.',
-            'Book seven is being written. Working title, Dutch. No publication date yet.'),
-     'de': ('Poorttijd', 'Ein Schulausweis hat festgehalten, wer an jenem Nachmittag hineinging. Ihr eigener Scan steht auf der falschen Uhrzeit.',
-            'Band sieben entsteht gerade. Niederländischer Arbeitstitel. Ein Erscheinungstermin steht noch nicht fest.'),
-     'es': ('Poorttijd', 'Una tarjeta escolar registró quién entró aquella tarde. Su propio escaneo marca una hora que no encaja.',
-            'El séptimo libro se está escribiendo. Título provisional en neerlandés. Todavía sin fecha de publicación.')},
+     'en': ('She Saw Him Run', 'A school pass logged who went in that afternoon. Her own scan is at the wrong hour.',
+            'Book seven is being written. No publication date yet.'),
+     'de': ('Sie sah ihn rennen', 'Ein Schulausweis hat festgehalten, wer an jenem Nachmittag hineinging. Ihr eigener Scan steht auf der falschen Uhrzeit.',
+            'Band sieben entsteht gerade. Ein Erscheinungstermin steht noch nicht fest.'),
+     'es': ('Ella lo vio correr', 'Una tarjeta escolar registró quién entró aquella tarde. Su propio escaneo marca una hora que no encaja.',
+            'El séptimo libro se está escribiendo. Todavía sin fecha de publicación.')},
 }
 LABEL = {
  'binnenkort':   {'nl': 'Binnenkort',      'en': 'Coming soon',  'de': 'Demnächst',  'es': 'Próximamente'},
