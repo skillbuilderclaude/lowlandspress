@@ -149,6 +149,28 @@ def nieuwsblok(taal):
             % (e(eyebrow), e(kop), e(tekst), e(href), e(knop)))
 
 
+# ---- verwijzing naar de afdeling van Nora Stille (teksten in _nora.json) ----
+_np = os.path.join(HIER, '_nora.json')
+NORA = json.load(open(_np, encoding='utf-8')) if os.path.exists(_np) else {}
+NORA_BEELD = {'nl': 'covers/nora-stille-1-nl.jpg'}
+
+
+def norablok(taal, voor):
+    """Licht blok 'Ook bij Lowlands Press' met een link naar /nora-stille/."""
+    d = NORA.get(taal)
+    if not d:
+        return ''
+    beeld = NORA_BEELD.get(taal, 'img/nora-stille-sleutel.jpg')
+    doel = 'nora-stille/'
+    return ('<section class="ookbij" aria-labelledby="ookbij-titel"><a class="ookbij-kaart" href="%s">'
+            '<img src="%s%s" alt="" width="800" height="1280" loading="lazy"/>'
+            '<span class="ookbij-tekst"><span class="ookbij-klein">%s</span>'
+            '<span class="ookbij-kop" id="ookbij-titel">%s</span><span class="ookbij-p">%s</span>'
+            '<span class="ookbij-link">%s</span></span></a></section>'
+            % (doel, voor, beeld, e(d['home_eyebrow']), e(d['home_kop']), e(d['home_tekst']),
+               e(d['home_link'])))
+
+
 def recensieblok(taal):
     """Sectie met het recensieverzoek plus een directe recensielink per editie."""
     eyebrow, kop, tekst, label = RECENSIE[taal]
@@ -337,7 +359,7 @@ def bouw(taal):
     # bericht bij deel 7, direct na de boekenplank
     j = h.find('<section class="series-note"')
     j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
-    h = h[:j] + nieuwsblok(taal) + h[j:]
+    h = h[:j] + nieuwsblok(taal) + norablok(taal, voor) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
