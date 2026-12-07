@@ -38,6 +38,9 @@ for n in boeken:
     if urls:
         groep(urls, '0.8', 'monthly')
 
+# afdeling Nora Stille
+groep({t: B + MAP[t] + 'nora-stille/' for t in TALEN}, '0.8', 'monthly')
+
 for i in range(4):
     groep({t: B + MAP[t] + PAGINAS[t][i] for t in TALEN}, '0.5' if i < 2 else '0.3', 'yearly')
 

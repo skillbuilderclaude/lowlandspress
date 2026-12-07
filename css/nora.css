@@ -1,0 +1,89 @@
+/* Nora Stille, eigen afdeling op lowlandspress.com.
+   Huisstijl Nora Stille v1: daglicht, kalkwit, grijsgroen, één dof karmijn accent.
+   Instrument Serif (cursief) voor titels, Lora voor tekst. Alles links uitgelijnd,
+   geen kapitalen voor titel of naam. Staat bewust los van site.css. */
+
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;
+  src:url(../fonts/instrumentserif-italic.woff2) format("woff2");}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../fonts/instrumentserif-regular.woff2) format("woff2");}
+@font-face{font-family:"Lora";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(../fonts/lora-regular.woff2) format("woff2");}
+@font-face{font-family:"Lora";font-style:italic;font-weight:400 700;font-display:swap;
+  src:url(../fonts/lora-italic.woff2) format("woff2");}
+
+:root{
+  --kalk:#ECE7DC; --kalk-licht:#F3EFE7; --grijsgroen:#9CA69B; --diepte:#2A322E;
+  --inkt:#1E2422; --karmijn:#8C2F3B; --lijn:#CFC9BC; --zacht:#4A534F;
+}
+*,*:before,*:after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body.nora{
+  margin:0; background:var(--kalk); color:var(--inkt);
+  font-family:"Lora",Georgia,serif; font-size:clamp(16px,1.15vw,18px); line-height:1.65;
+}
+.nora a{color:inherit;}
+.nora img{max-width:100%; height:auto; display:block;}
+.nora-pagina{max-width:1080px; margin:0 auto; padding:0 clamp(20px,5vw,56px);}
+
+/* kop */
+.nora-kop{display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+  padding:26px 0 18px; border-bottom:1px solid var(--lijn);}
+.nora-uitgever{text-decoration:none; font-size:15px; letter-spacing:.02em; color:var(--zacht);}
+.nora-uitgever:hover{color:var(--inkt);}
+.nora-talen{display:flex; gap:14px; font-size:14px;}
+.nora-talen a{text-decoration:none; color:var(--zacht); padding-bottom:2px;}
+.nora-talen a:hover{color:var(--inkt);}
+.nora-talen a.actief{color:var(--inkt); border-bottom:1px solid var(--karmijn);}
+
+/* intro */
+.nora-intro{padding:clamp(48px,9vw,110px) 0 clamp(36px,6vw,64px); max-width:760px;}
+.nora-naam{font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-size:22px;
+  color:var(--karmijn); margin:0 0 18px;}
+.nora-intro h1{font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400;
+  font-size:clamp(40px,6.4vw,76px); line-height:1.02; letter-spacing:-.01em; margin:0 0 26px;}
+.nora-lead{font-size:clamp(17px,1.5vw,20px); color:var(--zacht); max-width:640px; margin:0;}
+
+/* boek */
+.nora-boek{display:grid; grid-template-columns:minmax(220px,380px) 1fr; gap:clamp(28px,6vw,72px);
+  align-items:start; padding:clamp(36px,5vw,56px) 0; border-top:1px solid var(--lijn);}
+.nora-beeld img{box-shadow:0 18px 40px -22px rgba(30,36,34,.45), 0 2px 6px rgba(30,36,34,.08);}
+.nora-status{font-size:14px; color:var(--zacht); margin:0 0 10px;}
+.nora-status span{color:var(--karmijn);}
+.nora-boek h2{font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400;
+  font-size:clamp(36px,4.6vw,56px); line-height:1.04; margin:0 0 14px;}
+.nora-tagline{font-style:italic; color:var(--karmijn); margin:0 0 26px; font-size:1.05em;}
+.nora-flap{max-width:560px; border-left:2px solid var(--karmijn); padding-left:22px;}
+.nora-flap p{margin:0 0 .9em;}
+.nora-flap p:last-child{margin-bottom:0;}
+.nora-verschijning{font-size:14px; color:var(--zacht); margin:26px 0 0; max-width:560px;}
+
+/* bericht */
+.nora-nieuws{background:var(--kalk-licht); border:1px solid var(--lijn);
+  padding:clamp(26px,4vw,44px); margin:clamp(20px,4vw,40px) 0; max-width:760px;}
+.nora-klein{font-size:14px; color:var(--karmijn); margin:0 0 10px;}
+.nora-nieuws h2{font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400;
+  font-size:clamp(28px,3.4vw,40px); line-height:1.1; margin:0 0 14px;}
+.nora-nieuws p{margin:0 0 22px; color:var(--zacht); max-width:600px;}
+.nora-knop{display:inline-block; text-decoration:none; background:var(--diepte); color:var(--kalk-licht)!important;
+  padding:12px 22px; font-size:15px; border-radius:2px;}
+.nora-knop:hover{background:var(--inkt);}
+.nora-knop:focus-visible,.nora a:focus-visible{outline:2px solid var(--karmijn); outline-offset:3px;}
+
+/* meer */
+.nora-meer{padding:clamp(28px,4vw,48px) 0 clamp(48px,7vw,90px); max-width:640px;}
+.nora-meer h2{font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400;
+  font-size:clamp(26px,3vw,34px); margin:0 0 10px;}
+.nora-meer p{margin:0; color:var(--zacht);}
+
+/* voet */
+.nora-voet{border-top:1px solid var(--lijn); padding:26px 0 40px; font-size:13px; color:var(--zacht);}
+.nora-voet nav{display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:12px;}
+.nora-voet nav a{text-decoration:none;}
+.nora-voet nav a:hover{color:var(--inkt); text-decoration:underline;}
+.nora-voet p{margin:0 0 4px;}
+
+@media (max-width:700px){
+  .nora-boek{grid-template-columns:1fr;}
+  .nora-beeld{max-width:300px;}
+}
