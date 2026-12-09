@@ -18,6 +18,15 @@ DEEL6_MOCKUP = {
     'de': 'mockups/de-bekanntes-gesicht-smartdoorbell-mockup-v1.png',
     'es': 'mockups/es-rostro-conocido-smartdoorbell-mockup-v1.png',
 }
+# Genre in titel, omschrijving en schema: daar zoeken lezers op.
+GENRE = {'nl': 'psychologische thriller', 'en': 'psychological thriller',
+         'de': 'Psychothriller', 'es': 'thriller psicológico'}
+THORNE = {"@type": "Person", "name": "C.M.R. Thorne",
+          "sameAs": ["https://www.instagram.com/cmr.thorne/"]}
+UITGEVER = {"@type": "Organization", "@id": BASIS + "#uitgeverij", "name": "Lowlands Press",
+            "url": BASIS}
+# Google toont ongeveer 155 tekens van een meta-omschrijving; langer wordt afgeknipt.
+OMS_MAX = 155
 # Deel 7 is nog niet goedgekeurd voor publicatie: geen pagina, geen fragment.
 TOT = 6
 
@@ -150,14 +159,22 @@ def fragmentblok(n, taal):
             % (n, n, e(w['lees']), e(w['fragmentnoot']), ''.join(stuk)))
 
 
+def deelbeeld(n, taal):
+    """Beeld voor delen op sociale media en voor het schema: de omslag (deel 6: de mockup)."""
+    return BASIS + (DEEL6_MOCKUP[taal] if n == 6 else 'covers/%s-%d.jpg' % (taal, n))
+
+
 def schema(n, taal, url):
     ed = BOEK[n]['ed'][taal]
-    s = {"@context": "https://schema.org", "@type": "Book", "name": ed['titel'],
-         "url": url, "inLanguage": LOCALE[taal].replace('_', '-'),
-         "author": {"@type": "Person", "name": "C.M.R. Thorne"},
-         "publisher": {"@type": "Organization", "name": "Lowlands Press"},
-         "isPartOf": {"@type": "BookSeries", "name": "Thorne Thrillers"},
+    s = {"@context": "https://schema.org", "@type": "Book", "@id": url + "#boek",
+         "name": ed['titel'], "url": url, "inLanguage": LOCALE[taal].replace('_', '-'),
+         "genre": GENRE[taal], "image": deelbeeld(n, taal),
+         "author": THORNE, "publisher": UITGEVER,
+         "isPartOf": {"@type": "BookSeries", "name": "Thorne Thrillers",
+                      "url": BASIS if taal == 'nl' else BASIS + taal + '/'},
          "position": n}
+    if ed.get('verschenen'):
+        s["datePublished"] = ed['verschenen']
     if ed.get('flaptekst'):
         s["description"] = ' '.join(ed['flaptekst'])[:1200]
     uitvoeringen = []
@@ -171,6 +188,7 @@ def schema(n, taal, url):
             continue
         v = {"@type": "Book", "bookFormat": "https://schema.org/" + soort,
              "isbn": isbn, "numberOfPages": paginas,
+             "identifier": {"@type": "PropertyValue", "propertyID": "ASIN", "value": asin},
              "url": "https://www.%s/dp/%s" % (MARKT[taal], asin)}
         if prijs:
             # De verkoper is de winkel, niet deze site: er is hier geen afrekenpagina.
@@ -204,8 +222,9 @@ def bouw(n, taal):
         omslag = voor + mock
     pitch = tek.get('pitch') or ''
     oms = (' '.join(ed['flaptekst'])[:300] if ed.get('flaptekst') else pitch)
-    social_image = (BASIS + DEEL6_MOCKUP[taal]
-                    if n == 6 else BASIS + 'img/deelkaart.png')
+    social_image = deelbeeld(n, taal)
+    afm = ('' if n == 6 else '<meta property="og:image:width" content="625"/>'
+           '<meta property="og:image:height" content="1000"/>')
 
     alt = ''.join('<link rel="alternate" hreflang="%s" href="%s%s%s.html"/>'
                   % (t, BASIS, MAP[t], SLUGS[(n, t)]) for t in TALEN if (n, t) in SLUGS)
@@ -216,14 +235,15 @@ def bouw(n, taal):
     doc = f'''<!DOCTYPE html><html lang="{taal}"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="stylesheet" href="{voor}css/site.css"/><link rel="stylesheet" href="{voor}css/aanpassingen.css?v=10"/>
-<title>{e(titel)} | C.M.R. Thorne | Lowlands Press</title>
-<meta name="description" content="{e(kort(oms))}"/>
-<meta name="robots" content="index, follow"/>
-<meta property="og:title" content="{e(titel)} | C.M.R. Thorne"/>
-<meta property="og:description" content="{e(kort(oms))}"/>
+<title>{e(titel)} – {e(GENRE[taal])} | C.M.R. Thorne</title>
+<meta name="description" content="{e(kort(oms, OMS_MAX))}"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta property="og:title" content="{e(titel)} – {e(GENRE[taal])} | C.M.R. Thorne"/>
+<meta property="og:description" content="{e(kort(oms, OMS_MAX))}"/>
 <meta property="og:url" content="{url}"/><meta property="og:type" content="book"/>
 <meta property="og:site_name" content="Lowlands Press"/><meta property="og:locale" content="{LOCALE[taal]}"/>
-<meta property="og:image" content="{social_image}"/>
+<meta property="og:image" content="{social_image}"/>{afm}
+<meta property="og:image:alt" content="{e(titel)}, C.M.R. Thorne"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="{social_image}"/>
 {alt}<link rel="canonical" href="{url}"/>

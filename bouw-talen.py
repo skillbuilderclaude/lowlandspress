@@ -59,11 +59,20 @@ KOP = {
  'es': ('Siete pueblos donde un aparato estaba mirando.', 'Siete casos. Una investigadora que siempre vuelve.',
         'Los seis primeros libros se publican en neerlandés, inglés, alemán y español. Qué ediciones hay a la venta, digital o en papel, depende de la tienda y del idioma.'),
 }
+# Titel en omschrijving van de voorpagina per taal. Genre en auteur staan vooraan,
+# want daarop zoeken lezers; Google toont ongeveer 60 tekens titel en 155 tekens omschrijving.
 META = {
- 'en': ('Lowlands Press', 'Lowlands Press is an independent publisher in the south-west of the Netherlands. Books in Dutch, English, German and Spanish, starting with the Thorne thrillers by C.M.R. Thorne.'),
- 'de': ('Lowlands Press', 'Lowlands Press ist ein unabhängiger Verlag im Südwesten der Niederlande. Bücher auf Niederländisch, Englisch, Deutsch und Spanisch, beginnend mit den Thorne-Thrillern von C.M.R. Thorne.'),
- 'es': ('Lowlands Press', 'Lowlands Press es una editorial independiente del suroeste de los Países Bajos. Libros en neerlandés, inglés, alemán y español, empezando por los thrillers de Thorne de C.M.R. Thorne.'),
+ 'nl': ('Lowlands Press | Psychologische thrillers van C.M.R. Thorne',
+        'Psychologische thrillers van C.M.R. Thorne: zes zaken in Nederlandse dorpen waar digitale sporen de waarheid verraden. Als e-book en in print, in vier talen.'),
+ 'en': ('Lowlands Press | Psychological thrillers by C.M.R. Thorne',
+        'Psychological thrillers by C.M.R. Thorne: six cases in Dutch villages where digital traces give away the truth. In ebook and print, in four languages.'),
+ 'de': ('Lowlands Press | Psychothriller von C.M.R. Thorne',
+        'Psychothriller von C.M.R. Thorne: sechs Fälle in niederländischen Dörfern, in denen digitale Spuren die Wahrheit verraten. Als E-Book und gedruckt.'),
+ 'es': ('Lowlands Press | Thrillers psicológicos de C.M.R. Thorne',
+        'Thrillers psicológicos de C.M.R. Thorne: seis casos en pueblos neerlandeses donde las huellas digitales delatan la verdad. En ebook y en papel.'),
 }
+GENRE = {'nl': 'psychologische thriller', 'en': 'psychological thriller',
+         'de': 'Psychothriller', 'es': 'thriller psicológico'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
            'de': ('ueber.html', 'kontakt.html', 'datenschutz.html', 'nutzungsbedingungen.html'),
@@ -307,10 +316,15 @@ def schema(taal):
     delen = []
     for b in BOEKEN:
         t = EXTRA[b['n']][taal][0] if b['n'] in EXTRA else b['ed'][taal]['titel']
-        delen.append({"@type": "Book", "name": t, "position": b['n'],
-                      "author": {"@type": "Person", "name": "C.M.R. Thorne"},
-                      "inLanguage": LOCALE[taal].replace('_', '-')})
+        deel = {"@type": "Book", "name": t, "position": b['n'],
+                "author": {"@type": "Person", "name": "C.M.R. Thorne"},
+                "inLanguage": LOCALE[taal].replace('_', '-')}
+        pad = SLUGS.get('%d-%s' % (b['n'], taal))
+        if pad:
+            deel["url"] = BASIS + pad
+        delen.append(deel)
     reeks = {"@context": "https://schema.org", "@type": "BookSeries", "name": "Thorne Thrillers",
+             "genre": GENRE[taal],
              "url": BASIS if taal == 'nl' else BASIS + taal + '/',
              "author": {"@type": "Person", "name": "C.M.R. Thorne"},
              "publisher": {"@type": "Organization", "name": "Lowlands Press"},
@@ -377,13 +391,13 @@ def bouw(taal):
     # merkverwijzing in de kop van de pagina
     h = h.replace('<a class="brand" href="#top"', '<a class="brand" href="%s"' % (voor + 'index.html' if voor else '#top'), 1)
 
+    titel, oms = META[taal]
+    h = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % e(titel), h)
+    for naam in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+        h = re.sub(r'<meta %s content="[^"]*"/>' % naam, '<meta %s content="%s"/>' % (naam, e(oms)), h)
+    for naam in ('property="og:title"', 'name="twitter:title"'):
+        h = re.sub(r'<meta %s content="[^"]*"/>' % naam, '<meta %s content="%s"/>' % (naam, e(titel)), h)
     if taal != 'nl':
-        titel, oms = META[taal]
-        h = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % e(titel), h)
-        h = re.sub(r'<meta name="description" content="[^"]*"/>',
-                   '<meta name="description" content="%s"/>' % e(oms), h)
-        h = re.sub(r'<meta property="og:description" content="[^"]*"/>',
-                   '<meta property="og:description" content="%s"/>' % e(oms), h)
         h = h.replace('<meta property="og:locale" content="nl_NL"/>',
                       '<meta property="og:locale" content="%s"/>' % LOCALE[taal])
         h = h.replace('<meta property="og:url" content="https://lowlandspress.com"/>',
@@ -404,7 +418,8 @@ def bouw(taal):
     b = h.find('</script>', a) + 9
     h = h[:a] + schema(taal) + h[b:]
 
-    # hreflang
+    # hreflang: eerst alle oude verwijzingen weg (het sjabloon bevatte ze al vijf keer), dan één set
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', h)
     h = h.replace('<link rel="canonical"', hreflangs() + '<link rel="canonical"', 1)
     return h
 
