@@ -1,0 +1,14 @@
+# X-postmachine Lowlands Press
+
+Vier X-accounts (NL, EN, DE, ES), elk hoogstens 3 posts per dag.
+
+- **wachtrij.json**: geplande posts (`id`, `account` nl/en/de/es, `tijd` ISO met tijdzone, `tekst`, `beeld` pad in deze repo of null).
+- **geplaatst.json**: logboek; wat hierin staat wordt nooit opnieuw geplaatst.
+- **plaats.py**: draait elk half uur via `.github/workflows/x-posten.yml` en plaatst wat aan de beurt is (tot 6 uur te laat).
+- **koppel-account.py**: eenmalig per account, haalt de OAuth 1.0a-tokens op (PIN-methode).
+
+Alles leeft op tak `x-wachtrij`; Claude vult de wachtrij wekelijks bij door naar die tak te pushen. Er hoeft niets naar main gemerged te worden om posts in te plannen.
+
+Huisregels (in de code afgedwongen waar het kan): geen links in de tekst (link staat in de bio; een post met link kost $0,20 i.p.v. $0,015), max. 280 tekens, alleen flapteksten (geen spoilers), geen nepreviews of verzonnen claims, niets over Nora Stille tot haar boek af is, geen automatische reacties bij andere accounts.
+
+Secrets (GitHub Actions): `X_API_KEY`, `X_API_SECRET`, `X_NL_TOKEN`, `X_NL_SECRET`, `X_EN_TOKEN`, `X_EN_SECRET`, `X_DE_TOKEN`, `X_DE_SECRET`, `X_ES_TOKEN`, `X_ES_SECRET`.

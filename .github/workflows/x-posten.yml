@@ -1,0 +1,51 @@
+name: X-posts plaatsen
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [x-wachtrij]
+    paths: ["_social/x/wachtrij.json"]
+permissions:
+  contents: write
+concurrency:
+  group: x-posten
+  cancel-in-progress: false
+jobs:
+  # De wachtrij, het script en het logboek staan op tak x-wachtrij, zodat er nooit
+  # naar main gemerged hoeft te worden om posts in te plannen.
+  controle:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: x-wachtrij }
+      - run: python3 _social/x/plaats.py --controle
+  plaatsen:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: x-wachtrij }
+      - run: pip install requests-oauthlib==2.0.0
+      - name: Plaats posts die aan de beurt zijn
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_NL_TOKEN: ${{ secrets.X_NL_TOKEN }}
+          X_NL_SECRET: ${{ secrets.X_NL_SECRET }}
+          X_EN_TOKEN: ${{ secrets.X_EN_TOKEN }}
+          X_EN_SECRET: ${{ secrets.X_EN_SECRET }}
+          X_DE_TOKEN: ${{ secrets.X_DE_TOKEN }}
+          X_DE_SECRET: ${{ secrets.X_DE_SECRET }}
+          X_ES_TOKEN: ${{ secrets.X_ES_TOKEN }}
+          X_ES_SECRET: ${{ secrets.X_ES_SECRET }}
+        run: |
+          if [ -z "$X_API_KEY" ]; then echo "X-app nog niet gekoppeld; niets te doen."; exit 0; fi
+          python3 _social/x/plaats.py
+      - name: Logboek bewaren
+        run: |
+          git config user.name "lowlandspress-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add _social/x/geplaatst.json
+          git diff --cached --quiet || (git commit -m "X: logboek geplaatste posts" && git push origin HEAD:x-wachtrij)
