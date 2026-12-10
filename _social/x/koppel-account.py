@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Koppelt de X-accounts aan de Lowlands Press-app. Eenmalig, draait op de Mac.
+"""Koppelt de X-accounts aan de Lowlands Press-app. Eenmalig, draait op je eigen computer (Mac of Windows, met Python, requests-oauthlib en gh).
 
 Gebruik:  python3 koppel-account.py nl     (of en / de / es)
 
-1. Leest X_API_KEY en X_API_SECRET uit ~/Boeken/.x-app (twee regels: KEY=..., SECRET=...).
+1. Leest X_API_KEY en X_API_SECRET uit ~/lowlandspress-x-app.txt (in je gebruikersmap, Mac of Windows) (twee regels: KEY=..., SECRET=...).
 2. Opent de X-autorisatiepagina. Wees in die browser ingelogd als het juiste taalaccount
    en klik 'Autoriseer app'.
 3. X stuurt terug naar http://127.0.0.1:8765/callback; het script vangt dat op, haalt de
@@ -24,7 +24,7 @@ CALLBACK = "http://127.0.0.1:8765/callback"
 taal = sys.argv[1].lower()
 assert taal in ("nl", "en", "de", "es"), "taal moet nl, en, de of es zijn"
 
-cfg = dict(r.split("=", 1) for r in (Path.home() / "Boeken/.x-app").read_text().split() if "=" in r)
+cfg = dict(r.split("=", 1) for r in (Path.home() / "lowlandspress-x-app.txt").read_text().split() if "=" in r)
 KEY, SECRET = cfg["KEY"].strip(), cfg["SECRET"].strip()
 
 
