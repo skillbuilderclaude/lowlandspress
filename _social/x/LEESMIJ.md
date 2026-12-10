@@ -5,7 +5,7 @@ Vier X-accounts (NL, EN, DE, ES), elk hoogstens 3 posts per dag.
 - **wachtrij.json**: geplande posts (`id`, `account` nl/en/de/es, `tijd` ISO met tijdzone, `tekst`, `beeld` pad in deze repo of null).
 - **geplaatst.json**: logboek; wat hierin staat wordt nooit opnieuw geplaatst.
 - **plaats.py**: draait elk half uur via `.github/workflows/x-posten.yml` en plaatst wat aan de beurt is (tot 6 uur te laat).
-- **koppel-account.py**: eenmalig per account, haalt de OAuth 1.0a-tokens op (PIN-methode).
+- **koppel-account.py**: eenmalig per account op de Mac; vangt de X-autorisatie op via 127.0.0.1:8765 en zet de tokens zelf als GitHub-secrets (niemand ziet ze).
 
 Alles leeft op tak `x-wachtrij`; Claude vult de wachtrij wekelijks bij door naar die tak te pushen. Er hoeft niets naar main gemerged te worden om posts in te plannen.
 
