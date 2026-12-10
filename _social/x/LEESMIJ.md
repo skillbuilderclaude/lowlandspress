@@ -12,3 +12,11 @@ Alles leeft op tak `x-wachtrij`; Claude vult de wachtrij wekelijks bij door naar
 Huisregels (in de code afgedwongen waar het kan): geen links in de tekst (link staat in de bio; een post met link kost $0,20 i.p.v. $0,015), max. 280 tekens, alleen flapteksten (geen spoilers), geen nepreviews of verzonnen claims, niets over Nora Stille tot haar boek verschenen is (daarna wel: het fonds groeit met meer auteurs), geen automatische reacties bij andere accounts.
 
 Secrets (GitHub Actions): `X_API_KEY`, `X_API_SECRET`, `X_NL_TOKEN`, `X_NL_SECRET`, `X_EN_TOKEN`, `X_EN_SECRET`, `X_DE_TOKEN`, `X_DE_SECRET`, `X_ES_TOKEN`, `X_ES_SECRET`.
+
+## Wekelijks bijvullen (taak voor Claude)
+- Per account per dag 3 posts op 08:15, 12:45 en 19:30 (Europe/Amsterdam, ISO met offset); id `JJJJ-MM-DD-taal-1/2/3`. geplaatst.json niet aanraken.
+- Als geplaatst.json nog leeg is en de komende week al gevuld is: niets toevoegen (accounts nog niet gekoppeld).
+- Stem van de uitgeverij ('uit ons fonds'), auteur altijd bij naam. Bronnen: alleen `_boekdata.json`, `_nora.json` en beelden in `mockups/` en `covers/`.
+- Vormen afwisselen: hook uit de flaptekst, vraag aan lezers, sfeerzin + mockup, reeks- of fondsoverzicht, 'welk boek lees jij nu', cover met korte tagline, af en toe iets over de uitgeverij (onafhankelijk, vier talen).
+- Taal van het account, natuurlijk, max 280 tekens, 2-3 hashtags, eindigen met 'Link in bio' (vertaald). Geen spoilers buiten de flaptekst, geen verzonnen reviews/sterren/prijzen/bestsellerclaims. Alleen boeken die op de site als verschenen staan.
+- Daarna `python3 -I _social/x/plaats.py --controle` tot 0 fouten, committen en pushen naar `x-wachtrij` (niet naar main).
