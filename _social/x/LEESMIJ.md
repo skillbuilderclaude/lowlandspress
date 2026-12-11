@@ -1,6 +1,6 @@
 # X-postmachine Lowlands Press
 
-Vier X-accounts van uitgeverij Lowlands Press, één per taal: @lowlandspressnl, @lowlandspressen, @lowlandspressde, @lowlandspresses. Elk hoogstens 3 posts per dag. De accounts promoten het hele fonds (alle auteurs), in de stem van de uitgeverij: 'uit ons fonds', auteur altijd bij naam.
+Vier X-accounts van uitgeverij Lowlands Press, één per taal: @CMRThorneNL, @CMRThorneEN, @CMRThorneDE, @CMRThorneES (accountnamen met Thorne, maar ze promoten het hele fonds van Lowlands Press). Elk hoogstens 3 posts per dag. De accounts promoten het hele fonds (alle auteurs), in de stem van de uitgeverij: 'uit ons fonds', auteur altijd bij naam.
 
 - **wachtrij.json**: geplande posts (`id`, `account` nl/en/de/es, `tijd` ISO met tijdzone, `tekst`, `beeld` pad in deze repo of null).
 - **geplaatst.json**: logboek; wat hierin staat wordt nooit opnieuw geplaatst.
