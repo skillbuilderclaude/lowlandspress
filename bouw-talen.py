@@ -20,7 +20,11 @@ BOEKEN = BOEKEN + [{'n': 7}]
 
 # ---- deel 7: aangekondigd, staat niet in _teksten.json ----
 EXTRA = {
- 7: {'omslag': None, 'status': 'voorbereiding',
+ 7: {'omslag': True, 'status': 'voorbereiding',
+     'mockups': {'nl': 'mockups/nl-ze-zag-hem-rennen-mockup-v1.png',
+                 'en': 'mockups/en-she-saw-him-run-mockup-v1.png',
+                 'de': 'mockups/de-sie-sah-ihn-rennen-mockup-v1.png',
+                 'es': 'mockups/es-ella-lo-vio-correr-mockup-v1.png'},
      'nl': ('Ze Zag Hem Rennen', 'Een schoolpasje registreerde wie er die middag naar binnen ging. Haar eigen scan staat op het verkeerde uur.',
             'Deel zeven wordt geschreven. Verschijningsdatum nog niet bekend.'),
      'en': ('She Saw Him Run', 'A school pass logged who went in that afternoon. Her own scan is at the wrong hour.',
