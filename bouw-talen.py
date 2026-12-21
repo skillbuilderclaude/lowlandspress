@@ -184,6 +184,26 @@ def norablok(taal, voor):
                e(d['home_link'])))
 
 
+# ---- verwijzing naar Standaard (Cristian Bergwerff, non-fictie; teksten in _standaard.json) ----
+_sp = os.path.join(HIER, '_standaard.json')
+STANDAARD = json.load(open(_sp, encoding='utf-8')) if os.path.exists(_sp) else {}
+
+
+def standaardblok(taal, voor):
+    """Licht blok 'Ook bij Lowlands Press' met een link naar de boekpagina van Standaard."""
+    d = STANDAARD.get(taal)
+    if not d:
+        return ''
+    doel = d['map'][len(taal) + 1:] if taal != 'nl' else d['map']
+    return ('<section class="ookbij" aria-labelledby="ookbij-std-titel"><a class="ookbij-kaart" href="%s">'
+            '<img src="%scovers/standaard-%s.jpg" alt="" width="800" height="1280" loading="lazy"/>'
+            '<span class="ookbij-tekst"><span class="ookbij-klein">%s</span>'
+            '<span class="ookbij-kop" id="ookbij-std-titel">%s</span><span class="ookbij-p">%s</span>'
+            '<span class="ookbij-link">%s</span></span></a></section>'
+            % (doel, voor, taal, e(d['home_eyebrow']), e(d['home_kop']), e(d['home_tekst']),
+               e(d['home_link'])))
+
+
 def recensieblok(taal):
     """Sectie met het recensieverzoek plus een directe recensielink per editie."""
     eyebrow, kop, tekst, label = RECENSIE[taal]
@@ -377,7 +397,7 @@ def bouw(taal):
     # bericht bij deel 7, direct na de boekenplank
     j = h.find('<section class="series-note"')
     j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
-    h = h[:j] + nieuwsblok(taal) + norablok(taal, voor) + h[j:]
+    h = h[:j] + nieuwsblok(taal) + norablok(taal, voor) + standaardblok(taal, voor) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
