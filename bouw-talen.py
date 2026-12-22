@@ -195,7 +195,7 @@ def standaardblok(taal, voor):
     if not d:
         return ''
     doel = d['map'][len(taal) + 1:] if taal != 'nl' else d['map']
-    return ('<section class="ookbij" aria-labelledby="ookbij-std-titel"><a class="ookbij-kaart" href="%s">'
+    return ('<section class="ookbij ookbij-std" aria-labelledby="ookbij-std-titel"><a class="ookbij-kaart" href="%s">'
             '<img src="%scovers/standaard-%s.jpg" alt="" width="800" height="1280" loading="lazy"/>'
             '<span class="ookbij-tekst"><span class="ookbij-klein">%s</span>'
             '<span class="ookbij-kop" id="ookbij-std-titel">%s</span><span class="ookbij-p">%s</span>'
