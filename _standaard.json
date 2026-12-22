@@ -14,11 +14,47 @@
    "Dit is geen boek over optimaliseren. Geen methode. Geen belofte. Geen hype."
   ],
   "lijst_kop": "Het gaat over:",
-  "lijst": ["waarom discipline energie blijft kosten", "waarom motivatie je niet gaat redden", "waarom herstel geen pauze is", "waarom eenvoud moeilijker is dan complexiteit", "waarom gezondheid geen interesse is, maar een voorwaarde"],
+  "lijst": [
+   "waarom discipline energie blijft kosten",
+   "waarom motivatie je niet gaat redden",
+   "waarom herstel geen pauze is",
+   "waarom eenvoud moeilijker is dan complexiteit",
+   "waarom gezondheid geen interesse is, maar een voorwaarde"
+  ],
   "slot": "Dit boek wil je niet veranderen. Het wil je standaard zichtbaar maken.",
-  "feiten": [["Auteur", "Cristian Bergwerff"], ["Genre", "Non-fictie · gezondheid en gedrag"], ["Uitgave", "E-book, paperback en gebonden"], ["Uitgever", "Lowlands Press"]],
+  "feiten": [
+   [
+    "Auteur",
+    "Cristian Bergwerff"
+   ],
+   [
+    "Genre",
+    "Non-fictie · gezondheid en gedrag"
+   ],
+   [
+    "Uitgave",
+    "E-book, paperback en gebonden"
+   ],
+   [
+    "Uitgever",
+    "Lowlands Press"
+   ]
+  ],
   "winkels_kop": "Verkrijgbaar bij",
-  "winkels": [["Amazon.nl · e-book", "https://www.amazon.nl/dp/B0HJ5HSYKH"], ["Amazon.nl · gebonden", "https://www.amazon.nl/dp/B0HJ3QX75T"]],
+  "winkels": [
+   [
+    "Amazon.nl · e-book",
+    "https://www.amazon.nl/dp/B0HJ5HSYKH"
+   ],
+   [
+    "Amazon.nl · gebonden",
+    "https://www.amazon.nl/dp/B0HJ3QX75T"
+   ],
+   [
+    "Kobo · e-book",
+    "https://www.kobo.com/nl/nl/ebook/standaard-waarom-weten-niet-genoeg-is"
+   ]
+  ],
   "winkels_noot": "Het aanbod van e-book en print verschilt per winkel.",
   "andere_talen": "Ook in het Engels, Duits en Spaans",
   "cover_alt": "Omslag van Standaard door Cristian Bergwerff: een paar hardloopschoenen op een betonvloer voor een houten deur",
@@ -42,11 +78,43 @@
    "This is not a book about optimising. No method. No promise. No hype."
   ],
   "lijst_kop": "It is about:",
-  "lijst": ["why discipline keeps costing energy", "why motivation is not going to save you", "why recovery is not a break", "why simplicity is harder than complexity", "why health is not an interest, but a precondition"],
+  "lijst": [
+   "why discipline keeps costing energy",
+   "why motivation is not going to save you",
+   "why recovery is not a break",
+   "why simplicity is harder than complexity",
+   "why health is not an interest, but a precondition"
+  ],
   "slot": "This book does not want to change you. It wants to make your standard visible.",
-  "feiten": [["Author", "Cristian Bergwerff"], ["Genre", "Non-fiction · health and behaviour"], ["Edition", "E-book"], ["Publisher", "Lowlands Press"]],
+  "feiten": [
+   [
+    "Author",
+    "Cristian Bergwerff"
+   ],
+   [
+    "Genre",
+    "Non-fiction · health and behaviour"
+   ],
+   [
+    "Edition",
+    "E-book"
+   ],
+   [
+    "Publisher",
+    "Lowlands Press"
+   ]
+  ],
   "winkels_kop": "Available from",
-  "winkels": [["Amazon · e-book", "https://www.amazon.com/dp/B0HJ6MX4GZ"]],
+  "winkels": [
+   [
+    "Amazon · e-book",
+    "https://www.amazon.com/dp/B0HJ6MX4GZ"
+   ],
+   [
+    "Kobo · e-book",
+    "https://www.kobo.com/gb/en/ebook/the-standard-why-knowing-isn-t-enough"
+   ]
+  ],
   "winkels_noot": "E-book and print availability differs per store.",
   "andere_talen": "Also in Dutch, German and Spanish",
   "cover_alt": "Cover of The Standard by Cristian Bergwerff: a pair of running shoes on a concrete floor in front of a wooden door",
@@ -70,11 +138,43 @@
    "Das ist kein Buch übers Optimieren. Keine Methode. Kein Versprechen. Kein Hype."
   ],
   "lijst_kop": "Es geht um:",
-  "lijst": ["warum Disziplin weiter Energie kostet", "warum Motivation dich nicht retten wird", "warum Erholung keine Pause ist", "warum Einfachheit schwerer ist als Komplexität", "warum Gesundheit kein Hobby ist, sondern eine Voraussetzung"],
+  "lijst": [
+   "warum Disziplin weiter Energie kostet",
+   "warum Motivation dich nicht retten wird",
+   "warum Erholung keine Pause ist",
+   "warum Einfachheit schwerer ist als Komplexität",
+   "warum Gesundheit kein Hobby ist, sondern eine Voraussetzung"
+  ],
   "slot": "Dieses Buch will dich nicht verändern. Es will deinen Standard sichtbar machen.",
-  "feiten": [["Autor", "Cristian Bergwerff"], ["Genre", "Sachbuch · Gesundheit und Verhalten"], ["Ausgabe", "E-Book"], ["Verlag", "Lowlands Press"]],
+  "feiten": [
+   [
+    "Autor",
+    "Cristian Bergwerff"
+   ],
+   [
+    "Genre",
+    "Sachbuch · Gesundheit und Verhalten"
+   ],
+   [
+    "Ausgabe",
+    "E-Book"
+   ],
+   [
+    "Verlag",
+    "Lowlands Press"
+   ]
+  ],
   "winkels_kop": "Erhältlich bei",
-  "winkels": [["Amazon.de · E-Book", "https://www.amazon.de/dp/B0HJ6R1HD4"]],
+  "winkels": [
+   [
+    "Amazon.de · E-Book",
+    "https://www.amazon.de/dp/B0HJ6R1HD4"
+   ],
+   [
+    "Kobo · E-Book",
+    "https://www.kobo.com/de/de/ebook/der-standard-warum-wissen-nicht-genugt"
+   ]
+  ],
   "winkels_noot": "Das Angebot an E-Book und Druckausgabe unterscheidet sich je nach Shop.",
   "andere_talen": "Auch auf Niederländisch, Englisch und Spanisch",
   "cover_alt": "Umschlag von Der Standard von Cristian Bergwerff: ein Paar Laufschuhe auf einem Betonboden vor einer Holztür",
@@ -98,11 +198,43 @@
    "Este no es un libro sobre optimizar. Ni un método. Ni una promesa. Ni una moda."
   ],
   "lijst_kop": "Trata de:",
-  "lijst": ["por qué la disciplina sigue costando energía", "por qué la motivación no va a salvarte", "por qué la recuperación no es una pausa", "por qué la sencillez es más difícil que la complejidad", "por qué la salud no es un interés, sino una condición"],
+  "lijst": [
+   "por qué la disciplina sigue costando energía",
+   "por qué la motivación no va a salvarte",
+   "por qué la recuperación no es una pausa",
+   "por qué la sencillez es más difícil que la complejidad",
+   "por qué la salud no es un interés, sino una condición"
+  ],
   "slot": "Este libro no quiere cambiarte. Quiere hacer visible tu estándar.",
-  "feiten": [["Autor", "Cristian Bergwerff"], ["Género", "No ficción · salud y conducta"], ["Edición", "E-book"], ["Editorial", "Lowlands Press"]],
+  "feiten": [
+   [
+    "Autor",
+    "Cristian Bergwerff"
+   ],
+   [
+    "Género",
+    "No ficción · salud y conducta"
+   ],
+   [
+    "Edición",
+    "E-book"
+   ],
+   [
+    "Editorial",
+    "Lowlands Press"
+   ]
+  ],
   "winkels_kop": "Disponible en",
-  "winkels": [["Amazon.es", "https://www.amazon.es/s?k=El+Est%C3%A1ndar+Cristian+Bergwerff"]],
+  "winkels": [
+   [
+    "Amazon.es",
+    "https://www.amazon.es/s?k=El+Est%C3%A1ndar+Cristian+Bergwerff"
+   ],
+   [
+    "Kobo · e-book",
+    "https://www.kobo.com/es/es/ebook/el-estandar-por-que-saber-no-basta"
+   ]
+  ],
   "winkels_noot": "La oferta de e-book e impreso varía según la tienda.",
   "andere_talen": "También en neerlandés, inglés y alemán",
   "cover_alt": "Cubierta de El Estándar de Cristian Bergwerff: unas zapatillas de correr sobre un suelo de hormigón frente a una puerta de madera",
