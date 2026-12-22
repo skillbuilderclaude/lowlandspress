@@ -19,10 +19,9 @@ HOME = {'nl': '', 'en': 'en/', 'de': 'de/', 'es': 'es/'}
 LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES'}
 INLANG = {'nl': 'nl-NL', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES'}
 ADRES = 'info@lowlandspress.com'
-# NL-pagina toont het echte omslag; de andere talen het tekstloze sleutelbeeld, tot er een
-# omslag in die taal is (een Nederlandse titel op een Engelse pagina verwart).
-BEELD = {'nl': 'covers/nora-stille-1-nl.jpg', 'en': 'img/nora-stille-sleutel.jpg',
-         'de': 'img/nora-stille-sleutel.jpg', 'es': 'img/nora-stille-sleutel.jpg'}
+BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in TALEN}
+# Alleen talen met een vaste datum; ES volgt medio januari 2027, DE heeft nog geen datum.
+VERSCHIJNT = {'nl': '2027-01-05', 'en': '2027-01-05'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
            'de': ('ueber.html', 'kontakt.html', 'datenschutz.html', 'nutzungsbedingungen.html'),
@@ -56,6 +55,8 @@ def schema(taal, d):
             "inLanguage": INLANG[taal], "genre": d['kop'].rstrip('.'),
             "image": BASIS + BEELD[taal], "url": url(taal) + '#boek-1',
             "description": d['tagline']}
+    if taal in VERSCHIJNT:
+        boek["datePublished"] = VERSCHIJNT[taal]
     return '<script type="application/ld+json">%s</script>' % json.dumps(boek, ensure_ascii=False)
 
 
@@ -88,7 +89,7 @@ def pagina(taal):
 <meta property="og:image:alt" content="{e(d['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preload" href="{voor}fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="{voor}css/nora.css?v=1"/>
+<link rel="stylesheet" href="{voor}css/nora.css?v=2"/>
 {alt}<link rel="canonical" href="{url(taal)}"/>
 {schema(taal, d)}
 </head><body class="nora"><div class="nora-pagina">

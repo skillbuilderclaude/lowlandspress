@@ -165,7 +165,7 @@ def nieuwsblok(taal):
 # ---- verwijzing naar de afdeling van Nora Stille (teksten in _nora.json) ----
 _np = os.path.join(HIER, '_nora.json')
 NORA = json.load(open(_np, encoding='utf-8')) if os.path.exists(_np) else {}
-NORA_BEELD = {'nl': 'covers/nora-stille-1-nl.jpg'}
+NORA_BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in ('nl', 'en', 'de', 'es')}
 
 
 def norablok(taal, voor):
@@ -225,6 +225,60 @@ def recensieblok(taal):
             '<div class="eyebrow">%s</div><h2 id="recensie-titel">%s</h2><p>%s</p>'
             '<p class="recensie-label">%s</p><div class="recensie-links">%s</div></section>'
             % (e(eyebrow), e(kop), e(tekst), e(label), ''.join(links)))
+
+
+# ---- kerstaanbieding (20-12-2026 t/m 3-1-2027) ----
+# Het blok verdwijnt vanzelf: KERST_TOT staat als data-attribuut in de HTML en een
+# klein script verbergt het vanaf die dag. Na afloop KERST op {} zetten en opnieuw bouwen.
+KERST_TOT = '2027-01-04'
+KERST = {
+ 'nl': ('KERSTAANBIEDING · T/M 3 JANUARI', 'Begin bij dossier 01 voor €0,99.',
+        'Het Huis Weet Het, het eerste deel van de Thorne-thrillers, kost als e-book tijdelijk '
+        '€0,99 in plaats van €4,99. Het nieuwste deel, Bekend Gezicht, staat op €2,99. Voor wie '
+        'een e-reader of een cadeaubon onder de boom vond.',
+        [(1, 'Het Huis Weet Het · €0,99'), (6, 'Bekend Gezicht · €2,99')],
+        'Actieprijs voor de e-books, bij Amazon en de andere winkels. Paperbacks houden hun gewone prijs.'),
+ 'en': ('CHRISTMAS OFFER · UNTIL 3 JANUARY', 'Start with case file 01 for $0.99.',
+        'The House Never Lies, the first Thorne thriller, is a $0.99 ebook for a limited time '
+        '(£0.99 in the UK, €0.99 in Europe; normally $4.99). The newest book, Familiar Face, '
+        'is $2.99. For anyone who found an e-reader or a gift card under the tree.',
+        [(1, 'The House Never Lies · $0.99'), (6, 'Familiar Face · $2.99')],
+        'Sale price for the ebooks, on Amazon and other stores. Paperbacks keep their regular price.'),
+ 'de': ('WEIHNACHTSANGEBOT · BIS 3. JANUAR', 'Fangen Sie mit Akte 01 an, für 0,99 €.',
+        'Das Haus sieht alles, der erste Thorne-Thriller, kostet als E-Book für kurze Zeit 0,99 € '
+        'statt 4,99 €. Der neueste Band, Bekanntes Gesicht, kostet 2,99 €. Für alle, die einen '
+        'E-Reader oder einen Gutschein unter dem Baum gefunden haben.',
+        [(1, 'Das Haus sieht alles · 0,99 €'), (6, 'Bekanntes Gesicht · 2,99 €')],
+        'Aktionspreis für die E-Books, bei Amazon und in anderen Shops. Taschenbücher behalten ihren regulären Preis.'),
+ 'es': ('OFERTA DE NAVIDAD · HASTA EL 3 DE ENERO', 'Empieza por el expediente 01 por 0,99 €.',
+        'La Casa Lo Ve Todo, el primer thriller de Thorne, cuesta 0,99 € en ebook por tiempo '
+        'limitado, en lugar de 4,99 €. Para quien haya encontrado un lector electrónico o una '
+        'tarjeta regalo bajo el árbol.',
+        [(1, 'La Casa Lo Ve Todo · 0,99 €')],
+        'Precio de oferta para el ebook, en Amazon y otras tiendas. Las ediciones en papel mantienen su precio habitual.'),
+}
+
+
+def kerstblok(taal):
+    """Kerstaanbieding bovenaan de voorpagina; verbergt zichzelf na KERST_TOT."""
+    d = KERST.get(taal)
+    if not d:
+        return ''
+    eyebrow, kop, tekst, knoppen, klein = d
+    per_n = {b['n']: b for b in BOEKEN if b['n'] not in EXTRA}
+    links = []
+    for i, (n, label) in enumerate(knoppen):
+        adres = (per_n[n]['ed'][taal].get('links') or {}).get('amazon')
+        if not adres:
+            continue
+        links.append('<a class="%s" href="%s" target="_blank" rel="noreferrer">%s<span aria-hidden="true"> ↗</span></a>'
+                     % ('primary' if i == 0 else 'secundair', e(adres), e(label)))
+    return ('<section class="kerst" id="kerst" data-tot="%s" aria-labelledby="kerst-titel">'
+            '<div class="eyebrow">%s</div><h2 id="kerst-titel">%s</h2><p>%s</p>'
+            '<div class="kerst-knoppen">%s</div><p class="kerst-klein">%s</p></section>'
+            '<script>(function(){var k=document.getElementById("kerst");'
+            'if(k&&new Date()>=new Date(k.getAttribute("data-tot")+"T00:00:00"))k.hidden=true;})();</script>'
+            % (KERST_TOT, e(eyebrow), e(kop), e(tekst), ''.join(links), e(klein)))
 
 
 def kaart(taal, boek, voor):
@@ -376,7 +430,7 @@ def bouw(taal):
     eyebrow, kop, uitleg = HERO[taal]
     h = h[:a] + ('<section class="intro" id="top"><div class="eyebrow">%s</div><h1>%s</h1>'
                  '<p class="uitleg">%s</p></section>'
-                 % (e(eyebrow), e(kop), e(uitleg))) + h[b:]
+                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + norablok(taal, voor) + h[b:]
 
     # feitenblok: zonder eigen kop (die staat nu in de hero) en vóór de boekenlijst
     a = h.find('<section class="series-note"'); b = h.find('</section>', a) + 10
@@ -397,7 +451,7 @@ def bouw(taal):
     # bericht bij deel 7, direct na de boekenplank
     j = h.find('<section class="series-note"')
     j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
-    h = h[:j] + nieuwsblok(taal) + norablok(taal, voor) + standaardblok(taal, voor) + h[j:]
+    h = h[:j] + nieuwsblok(taal) + standaardblok(taal, voor) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
