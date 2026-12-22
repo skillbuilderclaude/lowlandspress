@@ -67,6 +67,13 @@ Eigen pagina: https://lowlandspress.com/nora-stille/ (ook /en/nora-stille/, /de/
 - Zolang zij voor hem zorgt, hoeft hij nergens aan te denken.
 - Nederlands en Engels: paperback op 5 januari 2027, e-book in dezelfde week. Spaans: medio januari 2027. Duits: in voorbereiding, nog geen datum. Nog niet te koop.
 
+## Auteur: Cristian Bergwerff (non-fictie)
+
+### Standaard – Waarom weten niet genoeg is
+- Nederlands: *Standaard* | Engels: *The Standard* | Duits: *Der Standard* | Spaans: *El Estándar*
+- Non-fictie over gezondheid, discipline en herstel, voor wie al jaren gezond leeft en traint. Geen methode, geen hype.
+- Te koop bij Amazon. Eigen pagina: https://lowlandspress.com/standaard/ (ook /en/the-standard/, /de/der-standard/, /es/el-estandar/).
+
 ## Talen
 
 De site bestaat in vier talen, met dezelfde inhoud:
@@ -76,6 +83,7 @@ https://lowlandspress.com/ (Nederlands) · /en/ (Engels) · /de/ (Duits) · /es/
 
 - [Boeken](https://lowlandspress.com/): de zeven delen met korte omschrijving en winkels
 - [Nora Stille](https://lowlandspress.com/nora-stille/): de auteurspagina van Nora Stille
+- [Standaard](https://lowlandspress.com/standaard/): boekpagina van Standaard door Cristian Bergwerff
 - [Over Lowlands Press](https://lowlandspress.com/over.html): wat de uitgeverij doet en hoe
 - [Contact en colofon](https://lowlandspress.com/contact.html): e-mail, KvK, recensie-exemplaren
 - [Privacy](https://lowlandspress.com/privacy.html): geen cookies, geen trackers
