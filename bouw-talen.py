@@ -165,7 +165,7 @@ def nieuwsblok(taal):
 # ---- verwijzing naar de afdeling van Nora Stille (teksten in _nora.json) ----
 _np = os.path.join(HIER, '_nora.json')
 NORA = json.load(open(_np, encoding='utf-8')) if os.path.exists(_np) else {}
-NORA_BEELD = {'nl': 'covers/nora-stille-1-nl.jpg'}
+NORA_BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in ('nl', 'en', 'de', 'es')}
 
 
 def norablok(taal, voor):
@@ -410,7 +410,7 @@ def bouw(taal):
     eyebrow, kop, uitleg = HERO[taal]
     h = h[:a] + ('<section class="intro" id="top"><div class="eyebrow">%s</div><h1>%s</h1>'
                  '<p class="uitleg">%s</p></section>'
-                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + h[b:]
+                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + norablok(taal, voor) + h[b:]
 
     # feitenblok: zonder eigen kop (die staat nu in de hero) en vóór de boekenlijst
     a = h.find('<section class="series-note"'); b = h.find('</section>', a) + 10
@@ -431,7 +431,7 @@ def bouw(taal):
     # bericht bij deel 7, direct na de boekenplank
     j = h.find('<section class="series-note"')
     j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
-    h = h[:j] + nieuwsblok(taal) + norablok(taal, voor) + h[j:]
+    h = h[:j] + nieuwsblok(taal) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
