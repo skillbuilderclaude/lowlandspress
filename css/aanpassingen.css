@@ -286,6 +286,19 @@ a:hover > .pijl{ opacity:1; }
 @media (max-width:520px){ .ookbij-kaart{ grid-template-columns:84px 1fr; }
   .ookbij-kaart img{ width:84px; } }
 
+/* ---- verwijsblok Standaard: eigen letter (Archivo) en kleuren van het omslag, niet die van Nora ---- */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+  src:url(../fonts/archivo.woff2) format("woff2");}
+.ookbij-std .ookbij-kaart{ background:#E4E6E6; color:#1C2124; }
+.ookbij-std .ookbij-tekst{ font-family:"Archivo","Helvetica Neue",Arial,sans-serif; }
+.ookbij-std .ookbij-klein{ color:#9A5A33; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+.ookbij-std .ookbij-kop{ font-family:"Archivo","Helvetica Neue",Arial,sans-serif; font-style:normal; font-weight:700;
+  font-stretch:82%; text-transform:uppercase; letter-spacing:.08em; font-size:clamp(24px,3vw,34px); }
+.ookbij-std .ookbij-p{ color:#4D575C; }
+.ookbij-std .ookbij-link{ border-bottom-color:#9A5A33; }
+.ookbij-std .ookbij-kaart:hover .ookbij-link{ color:#9A5A33; }
+.ookbij-std .ookbij-kaart:focus-visible{ outline-color:#9A5A33; }
+
 /* ---- kerstaanbieding (t/m 3-1-2027) ---- */
 .kerst{
   max-width:1040px; margin:0 auto 70px; padding:30px clamp(20px,4vw,48px);

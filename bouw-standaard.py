@@ -96,7 +96,7 @@ def pagina(taal):
 <meta property="og:image" content="{BASIS}{beeld(taal)}"/>
 <meta property="og:image:alt" content="{e(d['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="stylesheet" href="{voor}css/standaard.css?v=1"/>
+<link rel="stylesheet" href="{voor}css/standaard.css?v=2"/>
 {alt}<link rel="canonical" href="{url(taal)}"/>
 {schema(taal, d)}
 </head><body class="std"><div class="std-pagina">
