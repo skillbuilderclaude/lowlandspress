@@ -20,7 +20,7 @@ LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES'}
 INLANG = {'nl': 'nl-NL', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES'}
 ADRES = 'info@lowlandspress.com'
 BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in TALEN}
-# Alleen talen met een vaste datum; DE en ES volgen medio januari 2027.
+# Alleen talen met een vaste datum; ES volgt medio januari 2027, DE heeft nog geen datum.
 VERSCHIJNT = {'nl': '2027-01-05', 'en': '2027-01-05'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
