@@ -20,7 +20,8 @@ LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES'}
 INLANG = {'nl': 'nl-NL', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES'}
 ADRES = 'info@lowlandspress.com'
 BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in TALEN}
-VERSCHIJNT = '2027-01-05'
+# Alleen talen met een vaste datum; DE en ES volgen medio januari 2027.
+VERSCHIJNT = {'nl': '2027-01-05', 'en': '2027-01-05'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
            'de': ('ueber.html', 'kontakt.html', 'datenschutz.html', 'nutzungsbedingungen.html'),
@@ -52,8 +53,10 @@ def schema(taal, d):
             "author": {"@type": "Person", "name": "Nora Stille", "url": url(taal)},
             "publisher": {"@type": "Organization", "name": "Lowlands Press", "url": BASIS},
             "inLanguage": INLANG[taal], "genre": d['kop'].rstrip('.'),
-            "datePublished": VERSCHIJNT, "image": BASIS + BEELD[taal], "url": url(taal) + '#boek-1',
+            "image": BASIS + BEELD[taal], "url": url(taal) + '#boek-1',
             "description": d['tagline']}
+    if taal in VERSCHIJNT:
+        boek["datePublished"] = VERSCHIJNT[taal]
     return '<script type="application/ld+json">%s</script>' % json.dumps(boek, ensure_ascii=False)
 
 
