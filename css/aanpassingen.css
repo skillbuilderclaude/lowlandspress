@@ -261,13 +261,16 @@ a:hover > .pijl{ opacity:1; }
 
 /* ---- kopje Auteurs ----
    Elke auteur houdt de eigen letter en kleuren: Thorne donker, Nora Stille kalkwit met
-   Instrument Serif/Lora, Standaard betongrijs met Archivo. Nooit onderling wisselen. */
+   Instrument Serif/Lora, Standaard betongrijs met Archivo,
+   Lucas paars met Nunito. Nooit onderling wisselen. */
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;
   src:url(../fonts/instrumentserif-italic.woff2) format("woff2");}
 @font-face{font-family:"Lora";font-style:normal;font-weight:400 700;font-display:swap;
   src:url(../fonts/lora-regular.woff2) format("woff2");}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
   src:url(../fonts/archivo.woff2) format("woff2");}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url(../fonts/nunito.woff2) format("woff2");}
 .auteurs{ max-width:1040px; margin:0 auto 90px; padding:0 clamp(20px,4vw,48px); }
 .auteurs h2{ font-family:var(--font-serif),Georgia,serif; letter-spacing:-.025em; font-weight:600;
   font-size:clamp(32px,4.4vw,48px); line-height:1.1; margin:0 0 24px; }
@@ -291,6 +294,10 @@ a:hover > .pijl{ opacity:1; }
 .auteur-nora .auteur-naam{ font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400; font-size:34px; line-height:1; }
 .auteur-standaard{ --accent:#8A4D29; --zacht:#4D575C; background:#E4E6E6; color:#1C2124; font-family:"Archivo","Helvetica Neue",Arial,sans-serif; }
 .auteur-standaard .auteur-naam{ font-family:inherit; font-weight:700; font-stretch:82%; font-size:28px; }
+.auteur-lucas{ --accent:#F7C145; --zacht:#C9C2EA; background:#2A1F5E; color:#F4F1FF; border-color:#443A7E; font-family:"Nunito","Trebuchet MS",sans-serif; }
+.auteur-lucas .auteur-naam{ font-family:inherit; font-weight:900; font-size:28px; }
+.auteurs-4 .auteur{ flex-direction:row; }
+.auteurs-4 .auteur img{ flex:none; align-self:flex-start; }
 @media (max-width:860px){
   .auteurs-lijst{ grid-template-columns:1fr; }
   .auteur{ flex-direction:row; gap:18px; padding:18px; }

@@ -2,10 +2,13 @@
 """Bouwt de boekpagina van Hoe ADHD voor mij voelt (Lucas): /hoe-adhd-voor-mij-voelt/.
 
 Het boek is er alleen in het Nederlands, dus er is één pagina. Teksten staan in _lucas.json,
-opmaak in css/lucas.css. De pagina staat op zichzelf, zonder menu en zonder bezoekersteller
+opmaak in css/lucas.css. De kaart op de voorpagina staat in AUTEURS
+(bouw-talen.py). Zonder bezoekersteller
 (zie OVERSLAAN in bouw-analytics.py). Winkelknoppen: alleen Amazon.
 
     python3 bouw-lucas.py
+    python3 bouw-talen.py
+    python3 bouw-analytics.py
     python3 bouw-sitemap.py
 """
 import json, os, html as H
@@ -48,11 +51,11 @@ def pagina():
 <meta property="og:image" content="{BASIS}{OMSLAG}"/>
 <meta property="og:image:alt" content="{e(D['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="stylesheet" href="../css/lucas.css?v=1"/>
+<link rel="stylesheet" href="../css/lucas.css?v=2"/>
 <link rel="canonical" href="{URL}"/>
 <script type="application/ld+json">{schema}</script>
 </head><body class="lucas"><div class="lucas-pagina">
-<header class="lucas-kop"><span class="lucas-uitgever"><img src="../img/lowlands-press.png" alt="" width="52" height="52"/>Lowlands Press</span></header>
+<header class="lucas-kop"><a class="lucas-uitgever" href="../"><img src="../img/lowlands-press.png" alt="" width="52" height="52"/>Lowlands Press</a></header>
 <main><article class="lucas-boek" aria-labelledby="lucas-titel">
 <div class="lucas-beeld"><img src="../{OMSLAG}" alt="{e(D['cover_alt'])}" width="800" height="1280"/></div>
 <div class="lucas-tekst"><h1 id="lucas-titel">{D['titel_html']}</h1>
