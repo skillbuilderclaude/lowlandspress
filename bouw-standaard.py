@@ -96,11 +96,11 @@ def pagina(taal):
 <meta property="og:image" content="{BASIS}{beeld(taal)}"/>
 <meta property="og:image:alt" content="{e(d['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="stylesheet" href="{voor}css/standaard.css?v=2"/>
+<link rel="stylesheet" href="{voor}css/standaard.css?v=3"/>
 {alt}<link rel="canonical" href="{url(taal)}"/>
 {schema(taal, d)}
 </head><body class="std"><div class="std-pagina">
-<header class="std-kop"><a class="std-uitgever" href="{thuis}">{e(d['terug'])}</a>
+<header class="std-kop"><a class="std-uitgever" href="{thuis}"><img src="{voor}img/lowlands-press.png" alt="" width="52" height="52"/>{e(d['terug'])}</a>
 <nav class="std-talen" aria-label="Language">{talen}</nav></header>
 <main>
 <article class="std-boek" aria-labelledby="std-titel">

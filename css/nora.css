@@ -27,9 +27,10 @@ body.nora{
 .nora-pagina{max-width:1080px; margin:0 auto; padding:0 clamp(20px,5vw,56px);}
 
 /* kop */
-.nora-kop{display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+.nora-kop{display:flex; justify-content:space-between; align-items:center; gap:20px;
   padding:26px 0 18px; border-bottom:1px solid var(--lijn);}
-.nora-uitgever{text-decoration:none; font-size:15px; letter-spacing:.02em; color:var(--zacht);}
+.nora-uitgever{display:flex; align-items:center; gap:12px; text-decoration:none; font-size:15px; letter-spacing:.02em; color:var(--zacht);}
+.nora-uitgever img{width:52px; height:52px; flex:none; border-radius:50%;}
 .nora-uitgever:hover{color:var(--inkt);}
 .nora-talen{display:flex; gap:14px; font-size:14px;}
 .nora-talen a{text-decoration:none; color:var(--zacht); padding-bottom:2px;}

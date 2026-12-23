@@ -15,9 +15,10 @@ body.std{margin:0;background:var(--beton);color:var(--inkt);
 .std a{color:inherit;}
 .std img{max-width:100%;height:auto;display:block;}
 .std-pagina{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px);}
-.std-kop{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+.std-kop{display:flex;justify-content:space-between;align-items:center;gap:20px;
   padding:26px 0 18px;border-bottom:1px solid var(--lijn);}
-.std-uitgever{text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--zacht);}
+.std-uitgever{display:flex; align-items:center; gap:12px; text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--zacht);}
+.std-uitgever img{width:52px; height:52px; flex:none; border-radius:50%;}
 .std-uitgever:hover{color:var(--inkt);}
 .std-talen{display:flex;gap:14px;font-size:14px;}
 .std-talen a{text-decoration:none;color:var(--zacht);padding-bottom:2px;}

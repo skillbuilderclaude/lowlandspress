@@ -89,11 +89,11 @@ def pagina(taal):
 <meta property="og:image:alt" content="{e(d['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preload" href="{voor}fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="{voor}css/nora.css?v=2"/>
+<link rel="stylesheet" href="{voor}css/nora.css?v=3"/>
 {alt}<link rel="canonical" href="{url(taal)}"/>
 {schema(taal, d)}
 </head><body class="nora"><div class="nora-pagina">
-<header class="nora-kop"><a class="nora-uitgever" href="{thuis}">{e(d['terug'])}</a>
+<header class="nora-kop"><a class="nora-uitgever" href="{thuis}"><img src="{voor}img/lowlands-press.png" alt="" width="52" height="52"/>{e(d['terug'])}</a>
 <nav class="nora-talen" aria-label="Language">{talen}</nav></header>
 <main>
 <section class="nora-intro"><p class="nora-naam">{e(d['eyebrow'])}</p>
