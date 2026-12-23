@@ -28,7 +28,7 @@ def pagina():
         "@context": "https://schema.org", "@type": "Book", "name": D['titel'],
         "author": {"@type": "Person", "name": "Lucas"},
         "publisher": {"@type": "Organization", "name": "Lowlands Press"},
-        "inLanguage": "nl-NL", "isbn": D['isbn'], "image": BASIS + OMSLAG, "url": URL,
+        "inLanguage": "nl-NL", "isbn": D['isbn'], "typicalAgeRange": "8-", "image": BASIS + OMSLAG, "url": URL,
         "description": D['meta_oms']}, ensure_ascii=False)
     flap = ''.join('<p>%s</p>' % e(p) for p in D['flap'])
     winkels = ''.join('<a class="lucas-winkel" href="%s" target="_blank" rel="noreferrer">%s%s</a>'
