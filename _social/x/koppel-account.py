@@ -1,70 +1,97 @@
 #!/usr/bin/env python3
-"""Koppelt de X-accounts aan de Lowlands Press-app. Eenmalig, draait op je eigen computer (Mac of Windows, met Python, requests-oauthlib en gh).
+"""Koppelt een X-account aan de app (OAuth 2.0 met PKCE). Eenmalig, op Cristians eigen Mac.
 
 Gebruik:  python3 koppel-account.py nl     (of en / de / es)
 
-1. Leest X_API_KEY en X_API_SECRET uit ~/lowlandspress-x-app.txt (in je gebruikersmap, Mac of Windows) (twee regels: KEY=..., SECRET=...).
-2. Opent de X-autorisatiepagina. Wees in die browser ingelogd als het juiste taalaccount
-   en klik 'Autoriseer app'.
-3. X stuurt terug naar http://127.0.0.1:8765/callback; het script vangt dat op, haalt de
-   tokens op en zet ze met `gh secret set` direct als GitHub-secrets in de site-repo.
-   Tokens worden nergens getoond of opgeslagen; alleen de accountnaam wordt geprint.
-Callback-URL die in de app (console.x.com) moet staan: http://127.0.0.1:8765/callback
+Opent de toestemmingspagina van X. Cristian klikt daar zelf op 'Authorize app', ingelogd als het
+juiste account. Het script controleert of het echt dat account is, versleutelt het
+verversingstoken en zet het op tak x-wachtrij. Tokens worden nergens getoond.
+De sleutel staat in ~/.lowlandspress-x-key (alleen leesbaar voor hem) en als GitHub-secret
+X_TOKEN_KEY. Vereist: gh (ingelogd) en openssl. Callback in de app: http://127.0.0.1:8765/callback
 """
+import base64
+import hashlib
 import http.server
+import json
+import os
+import secrets
 import subprocess
 import sys
+import time
 import urllib.parse
 import webbrowser
 from pathlib import Path
-from requests_oauthlib import OAuth1Session
 
-REPO = "skillbuilderclaude/lowlandspress"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import xauth  # noqa: E402
+
+REPO, TAK = "skillbuilderclaude/lowlandspress", "x-wachtrij"
 CALLBACK = "http://127.0.0.1:8765/callback"
-taal = sys.argv[1].lower()
-assert taal in ("nl", "en", "de", "es"), "taal moet nl, en, de of es zijn"
+SLEUTEL = Path.home() / ".lowlandspress-x-key"
 
-cfg = dict(r.split("=", 1) for r in (Path.home() / "lowlandspress-x-app.txt").read_text().split() if "=" in r)
-KEY, SECRET = cfg["KEY"].strip(), cfg["SECRET"].strip()
-
-
-def zet_secret(naam, waarde):
-    subprocess.run(["gh", "secret", "set", naam, "-R", REPO], input=waarde.encode(), check=True)
+if len(sys.argv) != 2 or sys.argv[1] not in xauth.ACCOUNTS:
+    sys.exit("Gebruik: koppel-account.py nl|en|de|es")
+taal = sys.argv[1]
+naam = xauth.ACCOUNTS[taal]
 
 
-zet_secret("X_API_KEY", KEY)
-zet_secret("X_API_SECRET", SECRET)
+def gh(*args, stdin=None, check=True):
+    return subprocess.run(["gh", *args], input=stdin, capture_output=True, check=check)
 
-s = OAuth1Session(KEY, client_secret=SECRET, callback_uri=CALLBACK)
-rt = s.fetch_request_token("https://api.x.com/oauth/request_token")
-verifier = {}
+
+gh("auth", "status")
+if not SLEUTEL.exists():
+    fd = os.open(SLEUTEL, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(secrets.token_hex(32))
+os.environ["X_TOKEN_KEY"] = SLEUTEL.read_text().strip()
+gh("secret", "set", "X_TOKEN_KEY", "-R", REPO, stdin=os.environ["X_TOKEN_KEY"].encode())
+
+verifier, state = secrets.token_urlsafe(64), secrets.token_urlsafe(24)
+challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+antwoord = {}
 
 
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
-        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        verifier["v"] = (q.get("oauth_verifier") or [None])[0]
-        self.send_response(200)
+        u = urllib.parse.urlparse(self.path)
+        q = dict(urllib.parse.parse_qsl(u.query))
+        ok = u.path == "/callback" and secrets.compare_digest(q.get("state", ""), state)
+        if ok:
+            antwoord.update(q)
+        self.send_response(200 if ok else 400)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
-        self.wfile.write("Gekoppeld. Je kunt dit tabblad sluiten.".encode())
+        self.wfile.write(("Ontvangen. Je kunt dit tabblad sluiten." if ok else "Ongeldig verzoek.").encode())
 
     def log_message(self, *a):
         pass
 
 
-url = s.authorization_url("https://api.x.com/oauth/authorize")
-print(f"Open deze link als het {taal.upper()}-account en klik 'Autoriseer app':\n{url}")
-webbrowser.open(url)
 srv = http.server.HTTPServer(("127.0.0.1", 8765), H)
-while "v" not in verifier:
+srv.timeout = 5
+print(f"Klik in de browser op 'Authorize app', ingelogd als @{naam}.", flush=True)
+webbrowser.open("https://x.com/i/oauth2/authorize?" + urllib.parse.urlencode({
+    "response_type": "code", "client_id": xauth.CLIENT_ID, "redirect_uri": CALLBACK,
+    "scope": xauth.SCOPES, "state": state, "code_challenge": challenge,
+    "code_challenge_method": "S256"}, quote_via=urllib.parse.quote))
+einde = time.time() + 600
+while not antwoord and time.time() < einde:
     srv.handle_request()
-if not verifier["v"]:
-    sys.exit("Geen toestemming gegeven; niets gekoppeld.")
+if "code" not in antwoord:
+    sys.exit("Geen toestemming ontvangen; niets gekoppeld.")
 
-s = OAuth1Session(KEY, client_secret=SECRET, resource_owner_key=rt["oauth_token"],
-                  resource_owner_secret=rt["oauth_token_secret"], verifier=verifier["v"])
-at = s.fetch_access_token("https://api.x.com/oauth/access_token")
-zet_secret(f"X_{taal.upper()}_TOKEN", at["oauth_token"])
-zet_secret(f"X_{taal.upper()}_SECRET", at["oauth_token_secret"])
-print(f"Klaar: @{at.get('screen_name')} is gekoppeld als {taal.upper()}-account.")
+t = xauth.token_verzoek(grant_type="authorization_code", code=antwoord["code"],
+                        redirect_uri=CALLBACK, code_verifier=verifier)
+wie = xauth.api("/users/me", t["access_token"])["data"]["username"]
+if wie.lower() != naam.lower():
+    sys.exit(f"Verkeerd account: ingelogd als @{wie}, nodig is @{naam}. Niets gekoppeld.")
+
+pad = f"repos/{REPO}/contents/_social/x/tokens/{taal}.enc"
+body = {"message": f"X: account {taal} gekoppeld", "branch": TAK,
+        "content": base64.b64encode(xauth.versleutel({"refresh_token": t["refresh_token"]})).decode()}
+oud = gh("api", f"{pad}?ref={TAK}", check=False)
+if oud.returncode == 0:
+    body["sha"] = json.loads(oud.stdout)["sha"]
+gh("api", "-X", "PUT", pad, "--input", "-", stdin=json.dumps(body).encode())
+print(f"Klaar: @{wie} is gekoppeld.")

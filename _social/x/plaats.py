@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Plaatst geplande posts uit wachtrij.json op de vier X-accounts (NL/EN/DE/ES).
 
-Draait elk half uur via GitHub Actions (.github/workflows/x-posten.yml).
-Gebruikt OAuth 1.0a-gebruikerstokens (verlopen niet) per account, uit omgevingsvariabelen:
-  X_API_KEY, X_API_SECRET                    (de app, console.x.com)
-  X_NL_TOKEN, X_NL_SECRET, X_EN_TOKEN, ...   (per account)
+Draait elk half uur via GitHub Actions (.github/workflows/x-posten.yml) op tak x-wachtrij.
+Aanmelden gaat met OAuth 2.0, zie xauth.py. Vernieuwde tokens en het logboek worden meteen
+gecommit en gepusht: een verloren verversingstoken betekent opnieuw koppelen, een verloren
+logregel een dubbele post.
 
 Regels die de code afdwingt:
   - hoogstens MAX_PER_DAG posts per account per kalenderdag (Amsterdam);
@@ -12,21 +12,27 @@ Regels die de code afdwingt:
   - tekst hoogstens 280 tekens;
   - elke post één keer (geplaatst.json is het logboek).
 """
+import base64
 import datetime as dt
 import json
-import os
 import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import xauth  # noqa: E402
 
 HIER = Path(__file__).resolve().parent
 REPO = HIER.parent.parent
 WACHTRIJ = HIER / "wachtrij.json"
 LOG = HIER / "geplaatst.json"
+TOKENS = HIER / "tokens"
 TZ = ZoneInfo("Europe/Amsterdam")
 MAX_PER_DAG = 3
-ACCOUNTS = ("nl", "en", "de", "es")
+ACCOUNTS = tuple(xauth.ACCOUNTS)
 URL_RE = re.compile(r"(https?://|www\.|\b[a-z0-9-]+\.(com|nl|de|es|net|org)\b)", re.I)
 
 
@@ -57,33 +63,42 @@ def controleer(post):
     return fouten
 
 
-def sessie(account):
-    from requests_oauthlib import OAuth1Session
-    a = account.upper()
-    return OAuth1Session(
-        os.environ["X_API_KEY"], os.environ["X_API_SECRET"],
-        os.environ[f"X_{a}_TOKEN"], os.environ[f"X_{a}_SECRET"],
-    )
+def bewaar(bericht):
+    """Commit en push tokens en logboek; probeert het opnieuw als de tak intussen is bijgewerkt."""
+    def git(*a):
+        return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True)
+    git("add", str(LOG), *([str(TOKENS)] if TOKENS.exists() else []))
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    if git("commit", "-m", bericht).returncode:
+        raise SystemExit("STOP: commit mislukt; niet verder geplaatst.")
+    for poging in range(5):
+        if git("push", "origin", "HEAD:x-wachtrij").returncode == 0:
+            return
+        time.sleep(2 * (poging + 1))
+        git("pull", "--rebase", "origin", "x-wachtrij")
+    raise SystemExit("STOP: push mislukt; niet verder geplaatst om dubbele posts te voorkomen.")
 
 
-def upload_beeld(s, pad):
-    with open(pad, "rb") as f:
-        r = s.post("https://api.x.com/2/media/upload",
-                   files={"media": f}, data={"media_category": "tweet_image"}, timeout=120)
-    r.raise_for_status()
-    body = r.json()
-    return (body.get("data") or {}).get("id") or body.get("media_id_string")
+def toegang(account, cache):
+    """Geeft een geldig toegangstoken; vernieuwt hoogstens een keer per run per account."""
+    if account not in cache:
+        pad = TOKENS / f"{account}.enc"
+        nieuw = xauth.token_verzoek(grant_type="refresh_token",
+                                    refresh_token=xauth.ontsleutel(pad.read_bytes())["refresh_token"])
+        pad.write_bytes(xauth.versleutel({"refresh_token": nieuw["refresh_token"]}))
+        bewaar(f"X: token {account} vernieuwd")
+        cache[account] = nieuw["access_token"]
+    return cache[account]
 
 
-def plaats(post):
-    s = sessie(post["account"])
+def plaats(post, access):
     payload = {"text": post["tekst"]}
     if post.get("beeld"):
-        payload["media"] = {"media_ids": [upload_beeld(s, REPO / post["beeld"])]}
-    r = s.post("https://api.x.com/2/tweets", json=payload, timeout=60)
-    if r.status_code >= 300:
-        raise RuntimeError(f"{r.status_code}: {r.text[:500]}")
-    return r.json()["data"]["id"]
+        beeld = base64.b64encode((REPO / post["beeld"]).read_bytes()).decode()
+        r = xauth.api("/media/upload", access, {"media": beeld, "media_category": "tweet_image"})
+        payload["media"] = {"media_ids": [r["data"]["id"]]}
+    return xauth.api("/tweets", access, payload)["data"]["id"]
 
 
 def main():
@@ -109,7 +124,8 @@ def main():
         k = (info["account"], info["tijd"][:10])
         per_dag[k] = per_dag.get(k, 0) + 1
 
-    geplaatst = 0
+    geplaatst = mislukt = 0
+    cache = {}
     for p in sorted(wachtrij, key=lambda x: x.get("tijd", "")):
         if p.get("id") in log or controleer(p) or p.get("id") in dubbel:
             continue
@@ -120,21 +136,24 @@ def main():
         if per_dag.get(k, 0) >= MAX_PER_DAG:
             print(f"OVERGESLAGEN {p['id']}: dagmaximum voor {p['account']} bereikt")
             continue
-        if not os.environ.get(f"X_{p['account'].upper()}_TOKEN"):
+        if not (TOKENS / f"{p['account']}.enc").is_file():
             print(f"OVERGESLAGEN {p['id']}: account {p['account']} nog niet gekoppeld")
             continue
         try:
-            tid = plaats(p)
+            tid = plaats(p, toegang(p["account"], cache))
         except Exception as e:
+            mislukt += 1
             print(f"MISLUKT {p['id']}: {e}")
             continue
         log[p["id"]] = {"account": p["account"], "tijd": nu.isoformat(timespec="minutes"), "tweet": tid}
         per_dag[k] = per_dag.get(k, 0) + 1
         geplaatst += 1
+        LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        bewaar(f"X: geplaatst {p['id']}")
         print(f"GEPLAATST {p['id']} ({p['account']}) -> https://x.com/i/status/{tid}")
 
-    LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", "utf-8")
-    print(f"Klaar: {geplaatst} geplaatst.")
+    print(f"Klaar: {geplaatst} geplaatst, {mislukt} mislukt.")
+    sys.exit(1 if mislukt else 0)  # rood in Actions, zodat een storing opvalt
 
 
 if __name__ == "__main__":

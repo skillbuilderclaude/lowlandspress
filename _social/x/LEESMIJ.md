@@ -5,13 +5,14 @@ Vier X-auteursaccounts van C.M.R. Thorne (uitgeverij Lowlands Press), één per 
 - **wachtrij.json**: geplande posts (`id`, `account` nl/en/de/es, `tijd` ISO met tijdzone, `tekst`, `beeld` pad in deze repo of null).
 - **geplaatst.json**: logboek; wat hierin staat wordt nooit opnieuw geplaatst.
 - **plaats.py**: draait elk half uur via `.github/workflows/x-posten.yml` en plaatst wat aan de beurt is (tot 6 uur te laat).
-- **koppel-account.py**: eenmalig per account op de Mac; vangt de X-autorisatie op via 127.0.0.1:8765 en zet de tokens zelf als GitHub-secrets (niemand ziet ze).
+- **koppel-account.py**: eenmalig per account op de Mac. Cristian klikt zelf op 'Authorize app'; het script zet het token versleuteld in `tokens/`.
+- **xauth.py**: OAuth 2.0 en versleuteling. X biedt OAuth 1.0a niet meer aan voor apps van na 1 december 2026.
 
 Alles leeft op tak `x-wachtrij`; Claude vult de wachtrij wekelijks bij door naar die tak te pushen. Er hoeft niets naar main gemerged te worden om posts in te plannen.
 
 Huisregels (in de code afgedwongen waar het kan): geen links in de tekst (link staat in de bio; een post met link kost $0,20 i.p.v. $0,015), max. 280 tekens, alleen flapteksten (geen spoilers), geen nepreviews of verzonnen claims, niets over Nora Stille tot haar boek verschenen is (daarna wel: het fonds groeit met meer auteurs), geen automatische reacties bij andere accounts.
 
-Secrets (GitHub Actions): `X_API_KEY`, `X_API_SECRET`, `X_NL_TOKEN`, `X_NL_SECRET`, `X_EN_TOKEN`, `X_EN_SECRET`, `X_DE_TOKEN`, `X_DE_SECRET`, `X_ES_TOKEN`, `X_ES_SECRET`.
+Secret (GitHub Actions): `X_TOKEN_KEY`, de sleutel van `tokens/*.enc`. Is een token kwijt of ingetrokken, draai dan koppel-account.py opnieuw voor dat account.
 
 ## Wekelijks bijvullen (taak voor Claude)
 - Per account per dag 3 posts op 08:15, 12:45 en 19:30 (Europe/Amsterdam, ISO met offset); id `JJJJ-MM-DD-taal-1/2/3`. geplaatst.json niet aanraken.
