@@ -162,46 +162,60 @@ def nieuwsblok(taal):
             % (e(eyebrow), e(kop), e(tekst), e(href), e(knop)))
 
 
-# ---- verwijzing naar de afdeling van Nora Stille (teksten in _nora.json) ----
-_np = os.path.join(HIER, '_nora.json')
-NORA = json.load(open(_np, encoding='utf-8')) if os.path.exists(_np) else {}
-NORA_BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in ('nl', 'en', 'de', 'es')}
+# ---- kopje Auteurs: één kaart per auteur, elk in de eigen letter en kleur ----
+STANDAARD = json.load(open(os.path.join(HIER, '_standaard.json'), encoding='utf-8'))
+AUTEURS_KOP = {'nl': 'Auteurs', 'en': 'Authors', 'de': 'Autoren', 'es': 'Autores'}
+# klasse, naam, doel per taal, omslag, en per taal: genre, titel, tekst, link
+AUTEURS = [
+ {'klasse': 'thorne', 'naam': 'C.M.R. Thorne', 'doel': lambda t: '#series',
+  'omslag': lambda t: 'covers/%s-1.jpg' % t,
+  'nl': ('Psychologische thrillers', 'De Thorne-thrillers',
+         'Zeven zaken met rechercheur Saskia Bruins. Zes delen zijn verkrijgbaar, het zevende is in voorbereiding.',
+         'Naar de boeken'),
+  'en': ('Psychological thrillers', 'The Thorne thrillers',
+         'Seven cases with detective Saskia Bruins. Six books are available, the seventh is in progress.',
+         'Go to the books'),
+  'de': ('Psychothriller', 'Die Thorne-Thriller',
+         'Sieben Fälle mit Ermittlerin Saskia Bruins. Sechs Bände sind erhältlich, der siebte ist in Arbeit.',
+         'Zu den Büchern'),
+  'es': ('Thrillers psicológicos', 'Los thrillers de Thorne',
+         'Siete casos con la investigadora Saskia Bruins. Seis libros ya están a la venta y el séptimo está en preparación.',
+         'Ir a los libros')},
+ {'klasse': 'nora', 'naam': 'Nora Stille', 'doel': lambda t: 'nora-stille/',
+  'omslag': lambda t: 'covers/nora-stille-1-%s.jpg' % t,
+  'nl': ('Psychologische spanning', 'Zolang ik voor je zorg',
+         'Spanning bij daglicht, verteld door één vrouw in één huis. Verschijnt op 5 januari 2027.',
+         'Naar Nora Stille'),
+  'en': ('Psychological suspense', 'While I Look After You',
+         'Suspense in broad daylight, told by one woman in one house. Out on 5 January 2027.',
+         'Go to Nora Stille'),
+  'de': ('Psychologische Spannung', 'Solange ich für dich sorge',
+         'Spannung bei Tageslicht, erzählt von einer Frau in einem Haus. In Vorbereitung.',
+         'Zu Nora Stille'),
+  'es': ('Suspense psicológico', 'Mientras yo te cuide',
+         'Suspense a plena luz del día, contado por una mujer en una casa. Se publica a mediados de enero de 2027.',
+         'Ir a Nora Stille')},
+ {'klasse': 'standaard', 'naam': 'Cristian Bergwerff',
+  'doel': lambda t: STANDAARD[t]['map'] if t == 'nl' else STANDAARD[t]['map'][len(t) + 1:],
+  'omslag': lambda t: 'covers/standaard-%s.jpg' % t,
+  **{t: (g, STANDAARD[t]['titel'], STANDAARD[t]['home_tekst'], STANDAARD[t]['home_link'])
+     for t, g in (('nl', 'Non-fictie'), ('en', 'Non-fiction'), ('de', 'Sachbuch'), ('es', 'No ficción'))}},
+]
 
 
-def norablok(taal, voor):
-    """Licht blok 'Ook bij Lowlands Press' met een link naar /nora-stille/."""
-    d = NORA.get(taal)
-    if not d:
-        return ''
-    beeld = NORA_BEELD.get(taal, 'img/nora-stille-sleutel.jpg')
-    doel = 'nora-stille/'
-    return ('<section class="ookbij" aria-labelledby="ookbij-titel"><a class="ookbij-kaart" href="%s">'
-            '<img src="%s%s" alt="" width="800" height="1280" loading="lazy"/>'
-            '<span class="ookbij-tekst"><span class="ookbij-klein">%s</span>'
-            '<span class="ookbij-kop" id="ookbij-titel">%s</span><span class="ookbij-p">%s</span>'
-            '<span class="ookbij-link">%s</span></span></a></section>'
-            % (doel, voor, beeld, e(d['home_eyebrow']), e(d['home_kop']), e(d['home_tekst']),
-               e(d['home_link'])))
-
-
-# ---- verwijzing naar Standaard (Cristian Bergwerff, non-fictie; teksten in _standaard.json) ----
-_sp = os.path.join(HIER, '_standaard.json')
-STANDAARD = json.load(open(_sp, encoding='utf-8')) if os.path.exists(_sp) else {}
-
-
-def standaardblok(taal, voor):
-    """Licht blok 'Ook bij Lowlands Press' met een link naar de boekpagina van Standaard."""
-    d = STANDAARD.get(taal)
-    if not d:
-        return ''
-    doel = d['map'][len(taal) + 1:] if taal != 'nl' else d['map']
-    return ('<section class="ookbij ookbij-std" aria-labelledby="ookbij-std-titel"><a class="ookbij-kaart" href="%s">'
-            '<img src="%scovers/standaard-%s.jpg" alt="" width="800" height="1280" loading="lazy"/>'
-            '<span class="ookbij-tekst"><span class="ookbij-klein">%s</span>'
-            '<span class="ookbij-kop" id="ookbij-std-titel">%s</span><span class="ookbij-p">%s</span>'
-            '<span class="ookbij-link">%s</span></span></a></section>'
-            % (doel, voor, taal, e(d['home_eyebrow']), e(d['home_kop']), e(d['home_tekst']),
-               e(d['home_link'])))
+def auteursblok(taal, voor):
+    """Overzicht van alle auteurs van het fonds, met een link naar hun boeken."""
+    kaarten = ''
+    for a in AUTEURS:
+        genre, titel, tekst, link = a[taal]
+        kaarten += ('<li><a class="auteur auteur-%s" href="%s"><img src="%s%s" alt="" width="800" height="1280" loading="lazy"/>'
+                    '<span class="auteur-tekst"><span class="auteur-genre">%s</span><strong class="auteur-naam">%s</strong>'
+                    '<span class="auteur-titel">%s</span><span class="auteur-p">%s</span>'
+                    '<span class="auteur-link">%s</span></span></a></li>'
+                    % (a['klasse'], a['doel'](taal), voor, a['omslag'](taal), e(genre), e(a['naam']),
+                       e(titel), e(tekst), e(link)))
+    return ('<section class="auteurs" id="auteurs" aria-labelledby="auteurs-titel"><h2 id="auteurs-titel">%s</h2>'
+            '<ul class="auteurs-lijst auteurs-%d">%s</ul></section>' % (e(AUTEURS_KOP[taal]), len(AUTEURS), kaarten))
 
 
 def recensieblok(taal):
@@ -430,7 +444,7 @@ def bouw(taal):
     eyebrow, kop, uitleg = HERO[taal]
     h = h[:a] + ('<section class="intro" id="top"><div class="eyebrow">%s</div><h1>%s</h1>'
                  '<p class="uitleg">%s</p></section>'
-                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + norablok(taal, voor) + h[b:]
+                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + auteursblok(taal, voor) + h[b:]
 
     # feitenblok: zonder eigen kop (die staat nu in de hero) en vóór de boekenlijst
     a = h.find('<section class="series-note"'); b = h.find('</section>', a) + 10
@@ -451,7 +465,7 @@ def bouw(taal):
     # bericht bij deel 7, direct na de boekenplank
     j = h.find('<section class="series-note"')
     j = h.find('</section>', h.find('<section class="shelf"', j)) + 10
-    h = h[:j] + nieuwsblok(taal) + standaardblok(taal, voor) + h[j:]
+    h = h[:j] + nieuwsblok(taal) + h[j:]
 
     # recensieverzoek, achter het reeksblok
     rb = recensieblok(taal)
