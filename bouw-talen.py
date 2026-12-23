@@ -200,6 +200,21 @@ AUTEURS = [
   'omslag': lambda t: 'covers/standaard-%s.jpg' % t,
   **{t: (g, STANDAARD[t]['titel'], STANDAARD[t]['home_tekst'], STANDAARD[t]['home_link'])
      for t, g in (('nl', 'Non-fictie'), ('en', 'Non-fiction'), ('de', 'Sachbuch'), ('es', 'No ficción'))}},
+ {'klasse': 'lucas', 'naam': 'Lucas',
+  'doel': lambda t: ('' if t == 'nl' else '../') + 'hoe-adhd-voor-mij-voelt/',
+  'omslag': lambda t: 'covers/lucas-adhd-nl.jpg',
+  'nl': ('Kinderboek · vanaf 8 jaar', 'Hoe ADHD voor mij voelt',
+         'Lucas laat zien wat anderen niet kunnen zien: de storm in zijn hoofd, de grote gevoelens en de kracht die daarin verstopt zit.',
+         'Over het boek'),
+  'en': ('Children’s book · ages 8 and up', 'Hoe ADHD voor mij voelt',
+         'Lucas shows what others cannot see: the storm in his head, the big feelings and the strength hidden inside them. In Dutch only.',
+         'About the book (in Dutch)'),
+  'de': ('Kinderbuch · ab 8 Jahren', 'Hoe ADHD voor mij voelt',
+         'Lucas zeigt, was andere nicht sehen können: den Sturm in seinem Kopf, die großen Gefühle und die Kraft, die darin steckt. Nur auf Niederländisch.',
+         'Über das Buch (auf Niederländisch)'),
+  'es': ('Libro infantil · a partir de 8 años', 'Hoe ADHD voor mij voelt',
+         'Lucas muestra lo que otros no pueden ver: la tormenta en su cabeza, las grandes emociones y la fuerza que esconden. Solo en neerlandés.',
+         'Sobre el libro (en neerlandés)')},
 ]
 
 
