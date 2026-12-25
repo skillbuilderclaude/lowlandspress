@@ -193,7 +193,7 @@ AUTEURS = [
          'Spannung bei Tageslicht, erzählt von einer Frau in einem Haus. Jetzt als E-Book erhältlich.',
          'Zu Nora Stille'),
   'es': ('Suspense psicológico', 'Mientras yo te cuide',
-         'Suspense a plena luz del día, contado por una mujer en una casa. Muy pronto en ebook.',
+         'Suspense a plena luz del día, contado por una mujer en una casa. Ya a la venta en ebook.',
          'Ir a Nora Stille')},
  {'klasse': 'standaard', 'naam': 'Cristian Bergwerff',
   'doel': lambda t: STANDAARD[t]['map'] if t == 'nl' else STANDAARD[t]['map'][len(t) + 1:],

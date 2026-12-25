@@ -20,8 +20,8 @@ LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES'}
 INLANG = {'nl': 'nl-NL', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES'}
 ADRES = 'info@lowlandspress.com'
 BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in TALEN}
-# Datum waarop het e-book uitkwam. ES toevoegen zodra het in een winkel te koop is.
-VERSCHIJNT = {'nl': '2026-12-25', 'en': '2026-12-25', 'de': '2026-12-25'}
+# Datum waarop het e-book uitkwam.
+VERSCHIJNT = {'nl': '2026-12-25', 'en': '2026-12-25', 'de': '2026-12-25', 'es': '2026-12-25'}
 # Winkels in de volgorde waarin de knoppen staan. Een knop verschijnt vanzelf zodra
 # de link onder "winkels" in _nora.json staat.
 WINKELS = [('amazon', 'Amazon'), ('kobo', 'Kobo'), ('bol', 'bol'), ('apple', 'Apple Books'),

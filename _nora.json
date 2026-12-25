@@ -100,12 +100,12 @@
  },
  "es": {
   "meta_titel": "Nora Stille – suspense psicológico | Lowlands Press",
-  "meta_oms": "Suspense psicológico a plena luz del día: una mujer, una casa, una voz. Mientras yo te cuide, de Nora Stille, sale muy pronto en ebook.",
+  "meta_oms": "Suspense psicológico a plena luz del día: una mujer, una casa, una voz. Mientras yo te cuide, de Nora Stille, ya a la venta en ebook.",
   "eyebrow": "Nora Stille",
   "kop": "Suspense psicológico, contado por una sola voz.",
   "intro": "Nora Stille escribe sobre lo que ocurre en una casa cuando la puerta está cerrada. Sus libros transcurren en una ciudad, en una sola casa, y los narra una mujer en primera persona. Se publican en Lowlands Press, en neerlandés, inglés, alemán y español.",
   "boek_label": "Libro 1",
-  "status": "Muy pronto en ebook",
+  "status": "Ebook ya a la venta",
   "titel": "Mientras yo te cuide",
   "tagline": "Mientras ella lo cuide, él no tiene que pensar en nada.",
   "flap": [
@@ -114,21 +114,21 @@
    "Ahora le vuelven las palabras. Empezó con una planta, a la que llamó por su nombre en latín, y a mí me pareció buena señal. Después llegaron las frases. Dice que cerré con llave una puerta que él tenía delante, y últimamente habla también de una discusión y de que notó mi mano en la espalda.",
    "En su voz no hay reproche. Lo dice con el mismo tono con el que recita los días de la semana, y quizá sea justo eso lo que no me deja en paz. Yo lo tengo todo anotado y sé lo que pasó. Pero él lo recuerda de otra manera, y no sé a quién de los dos van a creer: al hombre que recupera la memoria o a la mujer de la llave."
   ],
-  "verschijning": "El ebook sale muy pronto. La edición en tapa blanda está en preparación. Los enlaces a las tiendas aparecerán en esta página en cuanto el libro esté a la venta.",
-  "winkels": {},
+  "verschijning": "Por ahora, el ebook solo está a la venta en los Países Bajos, en Google Play. Pronto llegará a más tiendas y países, que aparecerán en esta página. La edición en tapa blanda está en preparación.",
+  "winkels": {"googleplay": "https://play.google.com/store/books/details?id=IbxFEgAAQBAJ"},
   "cover_alt": "Portada de Mientras yo te cuide de Nora Stille: una llave con una etiqueta roja vacía colgada de un clavo en una pared clara",
   "meer_kop": "Más de Nora Stille",
   "meer_tekst": "Habrá más libros. Cada uno es independiente, con otra ciudad, otra casa y otra narradora.",
   "nieuws_eyebrow": "Aviso de nuevo libro",
-  "nieuws_kop": "¿Quieres saber cuándo sale a la venta Mientras yo te cuide?",
-  "nieuws_tekst": "Envía un correo con el asunto «Nora Stille». Te avisaremos en cuanto el libro esté a la venta y, después, solo cuando salga otro libro de Nora Stille. Para darte de baja basta con un correo.",
+  "nieuws_kop": "¿Quieres saber cuándo llega a más tiendas o en tapa blanda?",
+  "nieuws_tekst": "Envía un correo con el asunto «Nora Stille». Te avisaremos en cuanto salga la edición en tapa blanda o el ebook llegue a otra tienda y, después, solo cuando salga otro libro de Nora Stille. Para darte de baja basta con un correo.",
   "nieuws_knop": "Enviar correo «Nora Stille»",
   "nieuws_onderwerp": "Nora Stille",
   "nieuws_body": "Quiero recibir un aviso cuando se publique un nuevo libro de Nora Stille.",
   "terug": "Lowlands Press",
   "home_eyebrow": "Novedad en Lowlands Press",
   "home_kop": "Nora Stille",
-  "home_tekst": "Suspense psicológico a plena luz del día, contado por una mujer en una casa. Su primer libro, Mientras yo te cuide, sale muy pronto en ebook.",
+  "home_tekst": "Suspense psicológico a plena luz del día, contado por una mujer en una casa. Su primer libro, Mientras yo te cuide, ya está a la venta en ebook.",
   "home_link": "Ir a la página de Nora Stille"
  }
 }
