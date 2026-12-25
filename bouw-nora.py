@@ -20,8 +20,15 @@ LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES'}
 INLANG = {'nl': 'nl-NL', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES'}
 ADRES = 'info@lowlandspress.com'
 BEELD = {t: 'covers/nora-stille-1-%s.jpg' % t for t in TALEN}
-# Alleen talen met een vaste datum; ES volgt medio januari 2027, DE heeft nog geen datum.
-VERSCHIJNT = {'nl': '2027-01-05', 'en': '2027-01-05'}
+# Datum waarop het e-book uitkwam.
+VERSCHIJNT = {'nl': '2026-12-25', 'en': '2026-12-25', 'de': '2026-12-25', 'es': '2026-12-25'}
+# Winkels in de volgorde waarin de knoppen staan. Een knop verschijnt vanzelf zodra
+# de link onder "winkels" in _nora.json staat.
+WINKELS = [('amazon', 'Amazon'), ('kobo', 'Kobo'), ('bol', 'bol'), ('apple', 'Apple Books'),
+           ('googleplay', 'Google Play')]
+PRIJS = '4.99'
+KNOP = {'nl': 'E-book bij %s · € 4,99', 'en': 'E-book at %s · €4.99',
+        'de': 'E-Book bei %s · 4,99 €', 'es': 'Ebook en %s · 4,99 €'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
            'de': ('ueber.html', 'kontakt.html', 'datenschutz.html', 'nutzungsbedingungen.html'),
@@ -57,7 +64,19 @@ def schema(taal, d):
             "description": d['tagline']}
     if taal in VERSCHIJNT:
         boek["datePublished"] = VERSCHIJNT[taal]
+    links = [d['winkels'][w] for w, _ in WINKELS if d['winkels'].get(w)]
+    if links:
+        boek["bookFormat"] = "https://schema.org/EBook"
+        boek["offers"] = [{"@type": "Offer", "url": l, "price": PRIJS, "priceCurrency": "EUR",
+                           "availability": "https://schema.org/InStock"} for l in links]
     return '<script type="application/ld+json">%s</script>' % json.dumps(boek, ensure_ascii=False)
+
+
+def winkelknoppen(taal, d):
+    knoppen = ''.join('<a class="nora-knop" href="%s" target="_blank" rel="noopener">%s</a>'
+                      % (e(d['winkels'][w]), e(KNOP[taal] % naam))
+                      for w, naam in WINKELS if d['winkels'].get(w))
+    return '<div class="nora-winkels">%s</div>\n' % knoppen if knoppen else ''
 
 
 def pagina(taal):
@@ -89,7 +108,7 @@ def pagina(taal):
 <meta property="og:image:alt" content="{e(d['cover_alt'])}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preload" href="{voor}fonts/instrumentserif-italic.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="{voor}css/nora.css?v=3"/>
+<link rel="stylesheet" href="{voor}css/nora.css?v=4"/>
 {alt}<link rel="canonical" href="{url(taal)}"/>
 {schema(taal, d)}
 </head><body class="nora"><div class="nora-pagina">
@@ -103,7 +122,7 @@ def pagina(taal):
 <div class="nora-tekst"><p class="nora-status"><span>{e(d['boek_label'])}</span> · {e(d['status'])}</p>
 <h2 id="boek-1-titel">{e(d['titel'])}</h2>
 <p class="nora-tagline">{e(d['tagline'])}</p>
-<div class="nora-flap">{flap}</div>
+{winkelknoppen(taal, d)}<div class="nora-flap">{flap}</div>
 <p class="nora-verschijning">{e(d['verschijning'])}</p></div></article>
 <section class="nora-nieuws" id="bericht" aria-labelledby="bericht-titel"><p class="nora-klein">{e(d['nieuws_eyebrow'])}</p>
 <h2 id="bericht-titel">{e(d['nieuws_kop'])}</h2><p>{e(d['nieuws_tekst'])}</p>
