@@ -27,11 +27,13 @@ VOETREGEL = {
  'de': 'Lowlands Press · Handelsregister (KvK) 52231895 · Klundert, Niederlande',
  'es': 'Lowlands Press · Registro Mercantil (KvK) 52231895 · Klundert, Países Bajos',
 }
+X = json.load(open(os.path.join(HIER, '_x.json'), encoding='utf-8'))
 ORG = {"@context": "https://schema.org", "@type": "Organization",
        "@id": BASIS + "#uitgeverij", "name": "Lowlands Press", "url": BASIS,
        "email": "info@lowlandspress.com",
        "address": {"@type": "PostalAddress", "addressLocality": "Klundert", "addressCountry": "NL"},
-       "identifier": {"@type": "PropertyValue", "name": "KvK", "value": "52231895"}}
+       "identifier": {"@type": "PropertyValue", "name": "KvK", "value": "52231895"},
+       "sameAs": [x["url"] for x in X.values()]}
 
 def e(s):
     return H.escape(s, quote=True)
@@ -47,6 +49,7 @@ def schrijf(taal, index, titel, oms, eyebrow, kop, body, schema=None):
             '<a class="terug" href="index.html">%s</a></nav></header>'
             % (voor, e(TERUG[taal]), e(TERUG[taal])))
     links = ''.join('<a href="%s">%s</a>' % (NAMEN[taal][i], e(LABELS[taal][i])) for i in range(4))
+    links += '<a href="%s" target="_blank" rel="noreferrer">%s</a>' % (X[taal]['url'], e(X[taal]['label']))
     voet = ('<footer><nav class="voetlinks" aria-label="%s">%s</nav>'
             '<p>© 2026 Lowlands Press</p><p class="voet-kvk">%s</p></footer>'
             % (e(LABELS[taal][0]), links, e(VOETREGEL[taal])))

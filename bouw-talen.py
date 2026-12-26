@@ -14,6 +14,9 @@ D = json.load(open(os.path.join(HIER, '_teksten.json'), encoding='utf-8'))
 _sp = os.path.join(HIER, '_slugs.json')
 SLUGS = json.load(open(_sp, encoding='utf-8')) if os.path.exists(_sp) else {}
 UI = D['ui']
+# X-account van de uitgeverij per taal. Niet op de pagina's van Nora Stille, Standaard en Lucas:
+# die accounts plaatsen ook Thorne-posts.
+X = json.load(open(os.path.join(HIER, '_x.json'), encoding='utf-8'))
 BOEKEN = sorted(D['boeken'], key=lambda b: b['n'])
 # deel 7 staat niet in _teksten.json; dat komt uit EXTRA hieronder
 BOEKEN = BOEKEN + [{'n': 7}]
@@ -176,8 +179,10 @@ def nieuwsblok(taal):
     href = 'mailto:%s?subject=%s&body=%s' % (ADRES, quote(onderwerp), quote(body))
     return ('<section class="nieuws" id="nieuws" aria-labelledby="nieuws-titel">'
             '<div class="eyebrow">%s</div><h2 id="nieuws-titel">%s</h2><p>%s</p>'
-            '<a class="primary" href="%s">%s</a></section>'
-            % (e(eyebrow), e(kop), e(tekst), e(href), e(knop)))
+            '<div class="nieuws-knoppen"><a class="primary" href="%s">%s</a>'
+            '<a class="instagram" href="https://www.instagram.com/cmr.thorne/" target="_blank" rel="noreferrer">'
+            '<span aria-hidden="true">\u25ce</span> %s</a></div></section>'
+            % (e(eyebrow), e(kop), e(tekst), e(href), e(knop), e(UI[taal]['volgOpInstagram'])))
 
 
 # ---- kopje Auteurs: één kaart per auteur, elk in de eigen letter en kleur ----
@@ -447,11 +452,10 @@ def voet(taal, voor):
     paden = PAGINAS[taal]
     labels = PAGINA_LABEL[taal]
     links = ''.join('<a href="%s">%s</a>' % (p, e(l)) for p, l in zip(paden, labels))
-    return ('<footer><a href="https://www.instagram.com/cmr.thorne/" target="_blank" rel="noreferrer" '
-            'class="instagram"><span aria-hidden="true">\u25ce</span> %s</a>'
+    return ('<footer><a href="%s" target="_blank" rel="noreferrer" class="instagram">%s</a>'
             '<nav class="voetlinks" aria-label="%s">%s</nav><p>%s</p>'
             '<p class="voet-kvk">%s</p></footer>'
-            % (e(UI[taal]['volgOpInstagram']), e(labels[0]), links, e(VOET[taal]),
+            % (X[taal]['url'], e(X[taal]['label']), e(labels[0]), links, e(VOET[taal]),
                e(VOETREGEL[taal])))
 
 
@@ -469,7 +473,8 @@ def schema(taal):
     reeks = {"@context": "https://schema.org", "@type": "BookSeries", "name": "Thorne Thrillers",
              "genre": GENRE[taal],
              "url": BASIS if taal == 'nl' else BASIS + taal + '/',
-             "author": {"@type": "Person", "name": "C.M.R. Thorne"},
+             "author": {"@type": "Person", "name": "C.M.R. Thorne",
+                        "sameAs": ["https://www.instagram.com/cmr.thorne/"]},
              "publisher": {"@type": "Organization", "name": "Lowlands Press"},
              "inLanguage": [LOCALE[t].replace('_', '-') for t in TALEN], "hasPart": delen}
     return '<script type="application/ld+json">%s</script>' % json.dumps(reeks, ensure_ascii=False)
