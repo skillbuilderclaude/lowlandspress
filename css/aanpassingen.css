@@ -247,7 +247,7 @@ a:hover > .pijl{ opacity:1; }
 }
 
 /* ---- hero en feitenblok, herschikt 31-10 ---- */
-.intro .uitleg{
+.intro .uitleg, .thornekop .uitleg{
   color:#aab0ae; max-width:620px; margin:18px 0 0;
   font-family:var(--font-sans),Arial,sans-serif; font-size:clamp(15px,1.7vw,17px); line-height:1.6;
 }
@@ -275,13 +275,14 @@ a:hover > .pijl{ opacity:1; }
 .auteurs h2{ font-family:var(--font-serif),Georgia,serif; letter-spacing:-.025em; font-weight:600;
   font-size:clamp(32px,4.4vw,48px); line-height:1.1; margin:0 0 24px; }
 .auteurs-lijst{ list-style:none; margin:0; padding:0; display:grid; gap:16px;
-  grid-template-columns:repeat(3,minmax(0,1fr)); }
-.auteurs-4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* oneven aantal: de laatste kaart vult de hele rij */
+.auteurs-lijst li:last-child:nth-child(odd){ grid-column:1/-1; }
 .auteurs-lijst li{ display:flex; }
-.auteur{ --accent:#e0483f; --zacht:#bcc1bf; flex:1; display:flex; flex-direction:column; gap:20px;
+.auteur{ --accent:#e0483f; --zacht:#bcc1bf; flex:1; display:flex; gap:20px;
   padding:22px; border-radius:2px; text-decoration:none; background:#10181b; color:#f1eee7;
   border:1px solid var(--line); }
-.auteur img{ width:112px; height:auto; display:block; box-shadow:0 10px 24px -14px rgba(0,0,0,.6); }
+.auteur img{ width:112px; height:auto; display:block; flex:none; align-self:flex-start; box-shadow:0 10px 24px -14px rgba(0,0,0,.6); }
 .auteur-tekst{ display:flex; flex-direction:column; align-items:flex-start; flex:1; }
 .auteur-genre{ color:var(--accent); font-size:14px; margin-bottom:6px; }
 .auteur-naam{ font-family:var(--font-serif),Georgia,serif; font-weight:600; font-size:30px; line-height:1.1; margin-bottom:6px; }
@@ -296,15 +297,34 @@ a:hover > .pijl{ opacity:1; }
 .auteur-standaard .auteur-naam{ font-family:inherit; font-weight:700; font-stretch:82%; font-size:28px; }
 .auteur-lucas{ --accent:#F7C145; --zacht:#C9C2EA; background:#2A1F5E; color:#F4F1FF; border-color:#443A7E; font-family:"Nunito","Trebuchet MS",sans-serif; }
 .auteur-lucas .auteur-naam{ font-family:inherit; font-weight:900; font-size:28px; }
-.auteurs-4 .auteur{ flex-direction:row; }
-.auteurs-4 .auteur img{ flex:none; align-self:flex-start; }
 @media (max-width:860px){
   .auteurs-lijst{ grid-template-columns:1fr; }
-  .auteur{ flex-direction:row; gap:18px; padding:18px; }
-  .auteur img{ width:92px; flex:none; align-self:flex-start; }
+  .auteur{ gap:18px; padding:18px; }
+  .auteur img{ width:92px; }
+}
+/* telefoon: korte kaarten, zodat het overzicht ook met meer auteurs snel te scannen is */
+@media (max-width:660px){
+  .intro{ padding-top:34px; padding-bottom:30px; }
+  .auteurs{ margin-bottom:60px; }
+  .auteurs h2{ margin-bottom:16px; }
+  .auteurs-lijst{ gap:12px; }
+  .auteur{ padding:14px; gap:16px; }
+  .auteur img{ width:80px; }
+  .auteur-p{ display:none; }
 }
 
+/* ---- Thorne-deel op de voorpagina ---- */
+.thornekop{ max-width:1040px; margin:0 auto; padding:clamp(44px,6vw,72px) clamp(20px,4vw,48px) 38px;
+  scroll-margin-top:60px; }
+.thornekop h2{ font-family:var(--font-serif),Georgia,serif; letter-spacing:-.03em; font-weight:600;
+  font-size:clamp(36px,5.6vw,62px); line-height:1.02; margin:18px 0 0; max-width:780px; }
+
 /* ---- kerstaanbieding (t/m 3-1-2027) ---- */
+.kerstregel{ display:inline-flex; flex-wrap:wrap; gap:2px 12px; margin-top:26px; padding:12px 18px;
+  border:1px solid #8C2F3B; border-left-width:4px; font-size:15px; line-height:1.45; color:#f1eee7; }
+.kerstregel span{ color:#bcc1bf; text-decoration:underline; text-decoration-color:var(--red); text-underline-offset:4px; }
+.kerstregel:hover span{ color:#f1eee7; }
+#kerst{ scroll-margin-top:90px; }
 .kerst{
   max-width:1040px; margin:0 auto 70px; padding:30px clamp(20px,4vw,48px);
   border:1px solid #8C2F3B; border-left-width:4px;
@@ -321,3 +341,6 @@ a:hover > .pijl{ opacity:1; }
   border:1px solid var(--line); font-size:15px; }
 .kerst .secundair:hover{ border-color:#8C2F3B; }
 .kerst .kerst-klein{ font-family:inherit; font-size:13px; color:#8f9592; margin:16px 0 0; }
+
+/* koppen van opening en Thorne-deel: geen los woord op de laatste regel */
+.intro h1, .thornekop h2{ text-wrap:balance; }

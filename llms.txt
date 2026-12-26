@@ -82,7 +82,7 @@ https://lowlandspress.com/ (Nederlands) · /en/ (Engels) · /de/ (Duits) · /es/
 
 ## Pagina's
 
-- [Boeken](https://lowlandspress.com/): de zeven delen met korte omschrijving en winkels
+- [Voorpagina](https://lowlandspress.com/): overzicht van de auteurs, met daaronder de Thorne-thrillers en winkels
 - [Nora Stille](https://lowlandspress.com/nora-stille/): de auteurspagina van Nora Stille
 - [Standaard](https://lowlandspress.com/standaard/): boekpagina van Standaard door Cristian Bergwerff
 - [Over Lowlands Press](https://lowlandspress.com/over.html): wat de uitgeverij doet en hoe
