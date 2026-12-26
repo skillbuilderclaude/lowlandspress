@@ -344,3 +344,5 @@ a:hover > .pijl{ opacity:1; }
 
 /* koppen van opening en Thorne-deel: geen los woord op de laatste regel */
 .intro h1, .thornekop h2{ text-wrap:balance; }
+
+.nieuws-knoppen{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }

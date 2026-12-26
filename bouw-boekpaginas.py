@@ -21,6 +21,7 @@ DEEL6_MOCKUP = {
 # Genre in titel, omschrijving en schema: daar zoeken lezers op.
 GENRE = {'nl': 'psychologische thriller', 'en': 'psychological thriller',
          'de': 'Psychothriller', 'es': 'thriller psicológico'}
+X = json.load(open(os.path.join(HIER, '_x.json'), encoding='utf-8'))
 THORNE = {"@type": "Person", "name": "C.M.R. Thorne",
           "sameAs": ["https://www.instagram.com/cmr.thorne/"]}
 UITGEVER = {"@type": "Organization", "@id": BASIS + "#uitgeverij", "name": "Lowlands Press",
@@ -271,7 +272,7 @@ def bouw(n, taal):
 
 {fragmentblok(n, taal)}
 
-<footer><nav class="voetlinks" aria-label="{e(w['terug'])}"><a href="{voor}index.html">{e(w['terug'])}</a></nav>
+<footer><nav class="voetlinks" aria-label="{e(w['terug'])}"><a href="{voor}index.html">{e(w['terug'])}</a><a href="{X[taal]['url']}" target="_blank" rel="noreferrer">{e(X[taal]['label'])}</a></nav>
 <p>&copy; 2026 C.M.R. Thorne &middot; Lowlands Press</p></footer>
 </main></body></html>'''
     pad = os.path.join(HIER, MAP[taal], s + '.html')
