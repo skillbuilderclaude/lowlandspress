@@ -1,0 +1,37 @@
+name: X-posts plaatsen
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [x-wachtrij]
+    paths: ["_social/x/wachtrij.json"]
+permissions:
+  contents: write
+concurrency:
+  group: x-posten
+  cancel-in-progress: false
+jobs:
+  # De wachtrij, het script en het logboek staan op tak x-wachtrij, zodat er nooit
+  # naar main gemerged hoeft te worden om posts in te plannen.
+  controle:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: x-wachtrij }
+      - run: python3 _social/x/plaats.py --controle
+  plaatsen:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: x-wachtrij }
+      - name: Plaats posts die aan de beurt zijn
+        env:
+          X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
+        run: |
+          if [ -z "$X_TOKEN_KEY" ]; then echo "Nog geen X-account gekoppeld; niets te doen."; exit 0; fi
+          git config user.name "lowlandspress-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 _social/x/plaats.py
