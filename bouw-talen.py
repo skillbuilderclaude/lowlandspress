@@ -40,8 +40,24 @@ LABEL = {
 }
 OMSLAG_VOLGT = {'nl': 'OMSLAG<br/>VOLGT', 'en': 'COVER<br/>TO COME',
                 'de': 'COVER<br/>FOLGT', 'es': 'PORTADA<br/>PENDIENTE'}
-# teller in de kop: zeven delen, zes te koop
-HERO = {
+# Opening van de voorpagina: de uitgeverij, niet één auteur. Bewust zonder aantallen of namen,
+# zodat de tekst blijft kloppen als er een auteur of boek bij komt.
+OPENING = {
+ 'nl': ('UITGEVERIJ LOWLANDS PRESS', 'Boeken met een eigen stem.',
+        'Fictie en non-fictie, voor volwassenen en kinderen. De meeste titels verschijnen in het '
+        'Nederlands, Engels, Duits en Spaans.'),
+ 'en': ('LOWLANDS PRESS · PUBLISHER', 'Books with a voice of their own.',
+        'Fiction and non-fiction, for adults and children. Most titles are published in Dutch, '
+        'English, German and Spanish.'),
+ 'de': ('VERLAG LOWLANDS PRESS', 'Bücher mit eigener Stimme.',
+        'Belletristik und Sachbuch, für Erwachsene und Kinder. Die meisten Titel erscheinen auf '
+        'Niederländisch, Englisch, Deutsch und Spanisch.'),
+ 'es': ('EDITORIAL LOWLANDS PRESS', 'Libros con voz propia.',
+        'Ficción y no ficción, para adultos y niños. La mayoría de los títulos se publican en '
+        'neerlandés, inglés, alemán y español.'),
+}
+# kop van het Thorne-deel, onder de auteurs: zeven delen, zes te koop
+THORNE = {
  'nl': ('DE THORNE-THRILLERS', 'Zeven zaken. Eén terugkerende rechercheur.',
         'Psychologische thrillers van C.M.R. Thorne, in vier talen. In elk deel keek er een '
         'apparaat mee.'),
@@ -63,17 +79,17 @@ KOP = {
  'es': ('Siete pueblos donde un aparato estaba mirando.', 'Siete casos. Una investigadora que siempre vuelve.',
         'Los seis primeros libros se publican en neerlandés, inglés, alemán y español. Qué ediciones hay a la venta, digital o en papel, depende de la tienda y del idioma.'),
 }
-# Titel en omschrijving van de voorpagina per taal. Genre en auteur staan vooraan,
+# Titel en omschrijving van de voorpagina per taal: het hele fonds. Genres staan vooraan,
 # want daarop zoeken lezers; Google toont ongeveer 60 tekens titel en 155 tekens omschrijving.
 META = {
- 'nl': ('Lowlands Press | Psychologische thrillers van C.M.R. Thorne',
-        'Psychologische thrillers van C.M.R. Thorne: zes zaken in Nederlandse dorpen waar digitale sporen de waarheid verraden. Als e-book en in print, in vier talen.'),
- 'en': ('Lowlands Press | Psychological thrillers by C.M.R. Thorne',
-        'Psychological thrillers by C.M.R. Thorne: six cases in Dutch villages where digital traces give away the truth. In ebook and print, in four languages.'),
- 'de': ('Lowlands Press | Psychothriller von C.M.R. Thorne',
-        'Psychothriller von C.M.R. Thorne: sechs Fälle in niederländischen Dörfern, in denen digitale Spuren die Wahrheit verraten. Als E-Book und gedruckt.'),
- 'es': ('Lowlands Press | Thrillers psicológicos de C.M.R. Thorne',
-        'Thrillers psicológicos de C.M.R. Thorne: seis casos en pueblos neerlandeses donde las huellas digitales delatan la verdad. En ebook y en papel.'),
+ 'nl': ('Lowlands Press | Thrillers, non-fictie en kinderboeken',
+        'Onafhankelijke uitgeverij met psychologische thrillers van C.M.R. Thorne, spanning van Nora Stille, non-fictie en kinderboeken. E-book en print.'),
+ 'en': ('Lowlands Press | Psychological thrillers and non-fiction',
+        'Independent Dutch publisher of psychological thrillers by C.M.R. Thorne, suspense by Nora Stille and non-fiction. In ebook and print, in four languages.'),
+ 'de': ('Lowlands Press | Psychothriller und Sachbücher',
+        'Unabhängiger niederländischer Verlag: Psychothriller von C.M.R. Thorne, Spannung von Nora Stille und Sachbücher. Als E-Book und gedruckt.'),
+ 'es': ('Lowlands Press | Thrillers psicológicos y no ficción',
+        'Editorial independiente neerlandesa: thrillers psicológicos de C.M.R. Thorne, suspense de Nora Stille y no ficción. En ebook y en papel.'),
 }
 GENRE = {'nl': 'psychologische thriller', 'en': 'psychological thriller',
          'de': 'Psychothriller', 'es': 'thriller psicológico'}
@@ -91,6 +107,8 @@ VOETREGEL = {
  'de': 'Lowlands Press · Handelsregister (KvK) 52231895 · Klundert, Niederlande',
  'es': 'Lowlands Press · Registro Mercantil (KvK) 52231895 · Klundert, Países Bajos',
 }
+VOET = {'nl': '© 2026 Lowlands Press en de auteurs', 'en': '© 2026 Lowlands Press and the authors',
+        'de': '© 2026 Lowlands Press und die Autoren', 'es': '© 2026 Lowlands Press y los autores'}
 PAGINA_LABEL = {
  'nl': ('Over Lowlands Press','Contact','Privacy','Voorwaarden'),
  'en': ('About Lowlands Press','Contact','Privacy','Terms'),
@@ -167,7 +185,7 @@ STANDAARD = json.load(open(os.path.join(HIER, '_standaard.json'), encoding='utf-
 AUTEURS_KOP = {'nl': 'Auteurs', 'en': 'Authors', 'de': 'Autoren', 'es': 'Autores'}
 # klasse, naam, doel per taal, omslag, en per taal: genre, titel, tekst, link
 AUTEURS = [
- {'klasse': 'thorne', 'naam': 'C.M.R. Thorne', 'doel': lambda t: '#series',
+ {'klasse': 'thorne', 'naam': 'C.M.R. Thorne', 'doel': lambda t: '#thorne',
   'omslag': lambda t: 'covers/%s-1.jpg' % t,
   'nl': ('Psychologische thrillers', 'De Thorne-thrillers',
          'Zeven zaken met rechercheur Saskia Bruins. Zes delen zijn verkrijgbaar, het zevende is in voorbereiding.',
@@ -230,7 +248,7 @@ def auteursblok(taal, voor):
                     % (a['klasse'], a['doel'](taal), voor, a['omslag'](taal), e(genre), e(a['naam']),
                        e(titel), e(tekst), e(link)))
     return ('<section class="auteurs" id="auteurs" aria-labelledby="auteurs-titel"><h2 id="auteurs-titel">%s</h2>'
-            '<ul class="auteurs-lijst auteurs-%d">%s</ul></section>' % (e(AUTEURS_KOP[taal]), len(AUTEURS), kaarten))
+            '<ul class="auteurs-lijst">%s</ul></section>' % (e(AUTEURS_KOP[taal]), kaarten))
 
 
 def recensieblok(taal):
@@ -288,8 +306,26 @@ KERST = {
 }
 
 
+# korte regel direct onder de opening, met een sprong naar het hele kerstblok bij Thorne
+KERST_REGEL = {
+ 'nl': ('Kerstaanbieding t/m 3 januari', 'Het Huis Weet Het als e-book voor €0,99'),
+ 'en': ('Christmas offer until 3 January', 'The House Never Lies, $0.99 ebook'),
+ 'de': ('Weihnachtsangebot bis 3. Januar', 'Das Haus sieht alles als E-Book für 0,99 €'),
+ 'es': ('Oferta de Navidad hasta el 3 de enero', 'La Casa Lo Ve Todo en ebook por 0,99 €'),
+}
+
+
+def kerstregel(taal):
+    if not KERST.get(taal):
+        return ''
+    kop, tekst = KERST_REGEL[taal]
+    return ('<a class="kerstregel" href="#kerst" data-tot="%s"><strong>%s</strong><span>%s</span></a>'
+            % (KERST_TOT, e(kop), e(tekst)))
+
+
 def kerstblok(taal):
-    """Kerstaanbieding bovenaan de voorpagina; verbergt zichzelf na KERST_TOT."""
+    """Kerstaanbieding boven de Thorne-boeken; verbergt zichzelf (en de regel onder de
+    opening) na KERST_TOT."""
     d = KERST.get(taal)
     if not d:
         return ''
@@ -305,8 +341,8 @@ def kerstblok(taal):
     return ('<section class="kerst" id="kerst" data-tot="%s" aria-labelledby="kerst-titel">'
             '<div class="eyebrow">%s</div><h2 id="kerst-titel">%s</h2><p>%s</p>'
             '<div class="kerst-knoppen">%s</div><p class="kerst-klein">%s</p></section>'
-            '<script>(function(){var k=document.getElementById("kerst");'
-            'if(k&&new Date()>=new Date(k.getAttribute("data-tot")+"T00:00:00"))k.hidden=true;})();</script>'
+            '<script>document.querySelectorAll("[data-tot]").forEach(function(k){'
+            'if(new Date()>=new Date(k.getAttribute("data-tot")+"T00:00:00"))k.hidden=true;});</script>'
             % (KERST_TOT, e(eyebrow), e(kop), e(tekst), ''.join(links), e(klein)))
 
 
@@ -415,7 +451,7 @@ def voet(taal, voor):
             'class="instagram"><span aria-hidden="true">\u25ce</span> %s</a>'
             '<nav class="voetlinks" aria-label="%s">%s</nav><p>%s</p>'
             '<p class="voet-kvk">%s</p></footer>'
-            % (e(UI[taal]['volgOpInstagram']), e(labels[0]), links, e(UI[taal]['voet']),
+            % (e(UI[taal]['volgOpInstagram']), e(labels[0]), links, e(VOET[taal]),
                e(VOETREGEL[taal])))
 
 
@@ -454,14 +490,17 @@ def bouw(taal):
     kaarten = ''.join(kaart(taal, bk, voor) for bk in BOEKEN)
     h = h[:a] + '<section class="shelf" aria-label="%s">%s</section>' % (e(ui['heroSub']), kaarten) + h[b:]
 
-    # hero: eerst zeggen wat dit is, pas daarna de sfeerregel
+    # opening: de uitgeverij, dan de auteurs, en daaronder het Thorne-deel met eigen kop
     a = h.find('<section class="intro"'); b = h.find('</section>', a) + 10
-    eyebrow, kop, uitleg = HERO[taal]
     h = h[:a] + ('<section class="intro" id="top"><div class="eyebrow">%s</div><h1>%s</h1>'
-                 '<p class="uitleg">%s</p></section>'
-                 % (e(eyebrow), e(kop), e(uitleg))) + kerstblok(taal) + auteursblok(taal, voor) + h[b:]
+                 '<p class="uitleg">%s</p>%s</section>'
+                 % (*map(e, OPENING[taal]), kerstregel(taal))
+                 + auteursblok(taal, voor)
+                 + '<section class="thornekop" id="thorne"><div class="eyebrow">%s</div><h2>%s</h2>'
+                   '<p class="uitleg">%s</p></section>' % tuple(map(e, THORNE[taal]))
+                 + kerstblok(taal)) + h[b:]
 
-    # feitenblok: zonder eigen kop (die staat nu in de hero) en vóór de boekenlijst
+    # feitenblok: zonder eigen kop (die staat in het Thorne-deel) en vóór de boekenlijst
     a = h.find('<section class="series-note"'); b = h.find('</section>', a) + 10
     talentekst = (KOP[taal][2] if taal != 'nl' else
                   'De eerste zes delen zijn verkrijgbaar in het Nederlands, Engels, Duits '
