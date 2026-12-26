@@ -75,7 +75,7 @@ webbrowser.open("https://x.com/i/oauth2/authorize?" + urllib.parse.urlencode({
     "response_type": "code", "client_id": xauth.CLIENT_ID, "redirect_uri": CALLBACK,
     "scope": xauth.SCOPES, "state": state, "code_challenge": challenge,
     "code_challenge_method": "S256"}, quote_via=urllib.parse.quote))
-einde = time.time() + 600
+einde = time.time() + 1800
 while not antwoord and time.time() < einde:
     srv.handle_request()
 if "code" not in antwoord:
