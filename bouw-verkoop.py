@@ -18,8 +18,8 @@ TALEN = ('nl', 'en', 'de', 'es')
 CSSV = 11
 
 # Kerstactie: prijzen gelijk aan KERST in bouw-talen.py. Na afloop ACTIE leegmaken.
-# Das Haus sieht alles blijft langer € 0,99: t/m 31 januari 2027.
-ACTIE_TOT = {(1, 'de'): '2027-02-01'}
+# Een langere einddatum per boek kan in ACTIE_TOT (tekst: actie_lang).
+ACTIE_TOT = {}  # bijv. {(1, 'de'): '2027-02-01'}; pas invullen als de winkels zover staan
 ACTIE_TOT_GEWOON = '2027-01-04'
 ACTIE = {(1, 'nl'): '€ 0,99', (1, 'en'): '$0.99', (1, 'de'): '€ 0,99', (1, 'es'): '€ 0,99',
          (6, 'nl'): '€ 2,99', (6, 'en'): '$2.99', (6, 'de'): '€ 2,99'}
