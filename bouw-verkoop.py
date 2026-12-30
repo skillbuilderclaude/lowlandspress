@@ -18,7 +18,9 @@ TALEN = ('nl', 'en', 'de', 'es')
 CSSV = 11
 
 # Kerstactie: prijzen gelijk aan KERST in bouw-talen.py. Na afloop ACTIE leegmaken.
-ACTIE_TOT = '2027-01-04'
+# Das Haus sieht alles blijft langer € 0,99: t/m 31 januari 2027.
+ACTIE_TOT = {(1, 'de'): '2027-02-01'}
+ACTIE_TOT_GEWOON = '2027-01-04'
 ACTIE = {(1, 'nl'): '€ 0,99', (1, 'en'): '$0.99', (1, 'de'): '€ 0,99', (1, 'es'): '€ 0,99',
          (6, 'nl'): '€ 2,99', (6, 'en'): '$2.99', (6, 'de'): '€ 2,99'}
 THALIA = {1: 'A1080930333', 2: 'A1081344629', 3: 'A1081570223',
@@ -35,7 +37,7 @@ UI = {
             puzzelzin='Three questions, one minute. Can you see what doesn’t add up?'),
  'de': dict(verder='Weiterlesen?', zin='Das war der Anfang von %s. Den Rest lesen Sie hier:',
             volgend='Danach: Band %d', opnieuw='Mit Band 1 beginnen', bekijk='Zum Buch',
-            actie='Aktionspreis bis 3. Januar.', puzzel='Lesen Sie das Protokoll dieser Nacht',
+            actie='Aktionspreis bis 3. Januar.', actie_lang='Aktionspreis bis 31. Januar.', puzzel='Lesen Sie das Protokoll dieser Nacht',
             puzzelzin='Drei Fragen, eine Minute. Sehen Sie, was nicht stimmt?'),
  'es': dict(verder='¿Quieres seguir leyendo?', zin='Este era el comienzo de %s. El resto, aquí:',
             volgend='Después: libro %d', opnieuw='Empieza por el libro 1', bekijk='Ver este libro',
@@ -89,9 +91,20 @@ P = {
 }
 TIJDEN = ['02:41', '02:44', '02:53', '03:07', '03:09', '03:10', '03:12', '03:14']
 GOED = [1, 4, 6]
-SCRIPT_ACTIE = ('<script>(function(){if(new Date()<new Date("%sT00:00:00"))return;'
-                'document.querySelectorAll("[data-gewoon]").forEach(function(k){k.textContent=k.getAttribute("data-gewoon");});'
-                'document.querySelectorAll("[data-tot]").forEach(function(k){k.hidden=true;});})();</script>' % ACTIE_TOT)
+
+
+def tot(n, t):
+    return ACTIE_TOT.get((n, t), ACTIE_TOT_GEWOON)
+
+
+def actietekst(n, t):
+    return UI[t]['actie_lang' if (n, t) in ACTIE_TOT else 'actie']
+
+
+def script_actie(n, t):
+    return ('<script>(function(){if(new Date()<new Date("%sT00:00:00"))return;'
+            'document.querySelectorAll("[data-gewoon]").forEach(function(k){k.textContent=k.getAttribute("data-gewoon");});'
+            'document.querySelectorAll("[data-tot]").forEach(function(k){k.hidden=true;});})();</script>' % tot(n, t))
 
 
 def e(s):
@@ -156,10 +169,10 @@ def main():
             blok = zoek(r'(<div class="koopblok">.*?</div>)', h)
             assert blok, pad
             if actie:
-                regel = tussen('actieregel', '<p class="actieregel" data-tot="%s">%s</p>' % (ACTIE_TOT, e(u['actie'])))
+                regel = tussen('actieregel', '<p class="actieregel" data-tot="%s">%s</p>' % (tot(n, t), e(actietekst(n, t))))
                 h = h.replace(blok, blok + regel, 1)
                 blok_onder = blok.replace('<!-- thalia -->', '').replace('<!-- /thalia -->', '') + \
-                    '<p class="actieregel" data-tot="%s">%s</p>' % (ACTIE_TOT, e(u['actie']))
+                    '<p class="actieregel" data-tot="%s">%s</p>' % (tot(n, t), e(actietekst(n, t)))
             else:
                 blok_onder = blok.replace('<!-- thalia -->', '').replace('<!-- /thalia -->', '')
             m = n + 1 if n < 6 else 1
@@ -177,7 +190,7 @@ def main():
                         % (voor, PUZZEL_PAD[t], e(u['puzzel']), e(u['puzzelzin'])))
                 h = h.replace('<section class="fragment"', tussen('puzzellink', link) + '<section class="fragment"', 1)
             if actie:
-                h = h.replace('</main>', tussen('actiescript', SCRIPT_ACTIE) + '</main>', 1)
+                h = h.replace('</main>', tussen('actiescript', script_actie(n, t)) + '</main>', 1)
             schrijf(pad, h)
         puzzel(t, info)
     print('24 boekpagina\'s en 4 puzzelpagina\'s bijgewerkt')
@@ -224,7 +237,7 @@ def puzzel(t, info):
 <div id="spel"><div class="opdracht" aria-live="polite"><small id="teller"></small><p id="vraag"></p><p id="antwoord"></p>
 <button type="button" class="koop hoofd" id="verder" hidden>{e(p['verder'])}</button></div>
 <ol class="logboek" id="logboek">{regels}</ol></div>
-<div class="puzzelslot" id="slot" tabindex="-1" hidden><h2>{e(p['slotkop'])}</h2><p>{e(p['slot'])}</p><div class="koopblok">{knoppen}</div>{'<p class="actieregel" data-tot="%s">%s</p>' % (ACTIE_TOT, e(UI[t]['actie'])) if actie else ''}</div>
+<div class="puzzelslot" id="slot" tabindex="-1" hidden><h2>{e(p['slotkop'])}</h2><p>{e(p['slot'])}</p><div class="koopblok">{knoppen}</div>{'<p class="actieregel" data-tot="%s">%s</p>' % (tot(1, t), e(actietekst(1, t))) if actie else ''}</div>
 </section>
 <script>(function(){{var D={data},n=0,klaar=false,$=function(i){{return document.getElementById(i);}};
 function toon(){{klaar=false;$('teller').textContent=D.vraag.replace('%d',n+1);$('vraag').textContent=D.v[n][0];$('antwoord').textContent='';$('verder').hidden=true;
@@ -236,7 +249,7 @@ else{{b.className='fout';$('antwoord').textContent=D.fout;}}}});
 $('verder').addEventListener('click',function(){{n++;toon();}});
 $('deel').addEventListener('click',function(){{var k=this;if(navigator.share){{navigator.share({{title:D.titel,url:D.url}}).catch(function(){{}});}}
 else if(navigator.clipboard){{navigator.clipboard.writeText(D.url).then(function(){{k.textContent=D.kop;}});}}}});toon();}})();</script>
-{SCRIPT_ACTIE if actie else ''}
+{script_actie(1, t) if actie else ''}
 <footer><p>&copy; 2026 C.M.R. Thorne &middot; Lowlands Press</p></footer>
 </main></body></html>
 '''
