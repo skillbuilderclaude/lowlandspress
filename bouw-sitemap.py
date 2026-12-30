@@ -38,6 +38,10 @@ for n in boeken:
     if urls:
         groep(urls, '0.8', 'monthly')
 
+# logboekpuzzel bij Thorne deel 1 (bouw-verkoop.py)
+PUZZEL = {'nl': 'logboek.html', 'en': 'en/house-log.html', 'de': 'de/hausprotokoll.html', 'es': 'es/registro.html'}
+groep({t: B + PUZZEL[t] for t in TALEN}, '0.7', 'monthly')
+
 # afdeling Nora Stille
 groep({t: B + MAP[t] + 'nora-stille/' for t in TALEN}, '0.8', 'monthly')
 

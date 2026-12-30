@@ -346,3 +346,48 @@ a:hover > .pijl{ opacity:1; }
 .intro h1, .thornekop h2{ text-wrap:balance; }
 
 .nieuws-knoppen{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+
+/* ---- na het leesfragment: kopen en het volgende deel (bouw-verkoop.py) ---- */
+.verder{ max-width:720px; margin:-40px auto 90px; padding:0 clamp(20px,4vw,48px); }
+.verder h2{ font-family:var(--font-serif),Georgia,serif; font-weight:600; color:var(--paper);
+  font-size:clamp(26px,3.4vw,36px); letter-spacing:-.02em; margin:0 0 10px; padding-top:34px; border-top:1px solid var(--line); }
+.verder > p{ color:#bcc1bf; font-size:16px; line-height:1.55; margin:0 0 20px; }
+.actieregel, .verder > .actieregel{ color:#9aa3a2; font-size:14px; margin:12px 0 0; }
+.volgend{ display:flex; gap:20px; align-items:center; margin-top:40px; padding:18px;
+  background:#10181b; border:1px solid var(--line); }
+.volgend:hover{ border-color:#5a6667; }
+.volgend img{ width:92px; height:auto; flex:none; }
+.volgend span{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.volgend small{ color:#9aa3a2; font-size:13px; }
+.volgend strong{ font-family:var(--font-serif),Georgia,serif; font-size:24px; line-height:1.1; font-weight:600; color:var(--paper); }
+.volgend em{ font-style:normal; color:#bcc1bf; font-size:15px; line-height:1.5; }
+.volgend b{ font-size:14px; border-bottom:1px solid var(--red); padding-bottom:2px; }
+.puzzellink{ display:flex; flex-wrap:wrap; gap:2px 14px; max-width:calc(720px - 2*clamp(20px,4vw,48px)); margin:0 auto 60px;
+  padding:16px 18px; border:1px solid var(--line); background:#10181b; font-size:16px; line-height:1.45; }
+.puzzellink span{ color:#bcc1bf; }
+.puzzellink strong{ text-decoration:underline; text-decoration-color:var(--red); text-underline-offset:4px; }
+@media (max-width:760px){ .puzzellink{ margin-left:20px; margin-right:20px; } }
+
+/* ---- logboekpuzzel ---- */
+.puzzel{ max-width:720px; margin:0 auto 80px; padding:clamp(30px,5vw,60px) clamp(20px,4vw,48px) 0; }
+.puzzel h1{ font-family:var(--font-serif),Georgia,serif; font-weight:600; letter-spacing:-.03em; line-height:1.05;
+  font-size:clamp(34px,5.4vw,56px); margin:14px 0 14px; text-wrap:balance; }
+.puzzelintro{ color:#c3c9c7; font-family:var(--font-serif),Georgia,serif; font-size:clamp(17px,2.1vw,20px); line-height:1.5; margin:0 0 28px; }
+.opdracht{ min-height:150px; }
+.opdracht small{ color:#9aa3a2; font-size:14px; }
+.opdracht #vraag{ font-size:18px; font-weight:600; line-height:1.45; margin:6px 0 8px; color:var(--paper); }
+.opdracht #antwoord{ color:#bcc1bf; font-size:16px; line-height:1.5; margin:0 0 12px; min-height:24px; }
+.opdracht .koop{ background:var(--red); color:#fff; font-weight:700; font-size:15px; border-radius:999px; padding:10px 18px; cursor:pointer; margin-bottom:18px; }
+.logboek{ list-style:none; margin:0; padding:0; border:1px solid var(--line); background:#0d1314; }
+.logboek li + li{ border-top:1px solid var(--line); }
+.logboek button{ width:100%; text-align:left; padding:13px 16px; cursor:pointer; color:#c7ccca; line-height:1.45;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:15px; }
+.logboek time{ color:var(--paper); margin-right:10px; }
+.logboek button:hover{ background:#151e20; }
+.logboek button:focus-visible, .opdracht .koop:focus-visible{ outline:2px solid var(--paper); outline-offset:-3px; }
+.logboek .fout{ color:#8e9695; text-decoration:line-through; }
+.logboek .goed, .logboek .goed:hover{ background:#3a1517; color:var(--paper); }
+.puzzelslot{ margin-top:34px; outline:none; }
+.puzzelslot h2{ font-family:var(--font-serif),Georgia,serif; font-weight:600; font-size:clamp(26px,3.4vw,36px); line-height:1.15; margin:0 0 10px; }
+.puzzelslot > p:not(.actieregel){ color:#c3c9c7; font-size:17px; line-height:1.55; margin:0 0 20px; }
+.puzzelslot button.koop{ cursor:pointer; }
