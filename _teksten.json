@@ -280,7 +280,7 @@
      "links": {
       "amazon": "https://www.amazon.com/dp/B0HL5SMV4N",
       "googleplay": "https://play.google.com/store/books/details?id=DTsLEgAAQBAJ",
-      "overig": null,
+      "overig": "https://www.kobo.com/us/en/search?query=9798237847413",
       "paperback": null
      }
     },
@@ -300,7 +300,7 @@
      "links": {
       "amazon": "https://www.amazon.es/dp/B0HL67858S",
       "googleplay": "https://play.google.com/store/books/details?id=2AQNEgAAQBAJ",
-      "overig": null,
+      "overig": "https://www.kobo.com/es/es/search?query=9798237345841",
       "paperback": null
      }
     }
@@ -323,7 +323,7 @@
      "links": {
       "amazon": "https://www.amazon.nl/dp/B0HM8CM6NR",
       "googleplay": "https://play.google.com/store/books/details?id=85sXEgAAQBAJ",
-      "overig": null,
+      "overig": "https://www.kobo.com/nl/nl/search?query=9798235374423",
       "paperback": "https://www.amazon.nl/dp/B0HMNVM3HH"
      }
     },
@@ -333,7 +333,7 @@
      "links": {
       "amazon": "https://www.amazon.com/dp/B0HMB5Z9V6",
       "googleplay": "https://play.google.com/store/books/details?id=FZwXEgAAQBAJ",
-      "overig": null,
+      "overig": "https://www.kobo.com/us/en/search?query=9798237683394",
       "paperback": null
      }
     },
@@ -376,7 +376,7 @@
      "links": {
       "amazon": "https://www.amazon.nl/dp/B0HRLRQT9L",
       "googleplay": null,
-      "overig": null,
+      "overig": "https://www.kobo.com/nl/nl/search?query=9798237107944",
       "paperback": "https://www.amazon.nl/dp/B0HQV6ZBWJ"
      }
     },
@@ -386,7 +386,7 @@
      "links": {
       "amazon": "https://www.amazon.com/dp/B0HRV2DMVN",
       "googleplay": null,
-      "overig": null,
+      "overig": "https://www.kobo.com/us/en/search?query=9798237673142",
       "paperback": "https://www.amazon.com/dp/B0HPVT557H"
      }
     },

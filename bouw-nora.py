@@ -25,9 +25,13 @@ VERSCHIJNT = {'nl': '2026-12-25', 'en': '2026-12-25', 'de': '2026-12-25', 'es': 
 # Winkels in de volgorde waarin de knoppen staan. Een knop verschijnt vanzelf zodra
 # de link onder "winkels" in _nora.json staat.
 WINKELS = [('amazon', 'Amazon'), ('kobo', 'Kobo'), ('bol', 'bol'), ('apple', 'Apple Books'),
-           ('googleplay', 'Google Play')]
+           ('googleplay', 'Google Play'), ('overig', None)]
+# "overig" is de Books2Read-link met alle overige winkels; die knop heeft geen prijs.
+ANDERE = {'nl': 'Andere winkels', 'en': 'Other stores', 'de': 'Weitere Shops', 'es': 'Otras tiendas'}
 PRIJS = '4.99'
-KNOP = {'nl': 'E-book bij %s · € 4,99', 'en': 'E-book at %s · €4.99',
+# De Engelse pagina verwijst naar Amazon.com en toont dollars, net als de andere Engelse pagina's.
+VALUTA = {'nl': 'EUR', 'en': 'USD', 'de': 'EUR', 'es': 'EUR'}
+KNOP = {'nl': 'E-book bij %s · € 4,99', 'en': 'E-book at %s · $4.99',
         'de': 'E-Book bei %s · 4,99 €', 'es': 'Ebook en %s · 4,99 €'}
 PAGINAS = {'nl': ('over.html', 'contact.html', 'privacy.html', 'voorwaarden.html'),
            'en': ('about.html', 'contact.html', 'privacy.html', 'terms.html'),
@@ -64,17 +68,17 @@ def schema(taal, d):
             "description": d['tagline']}
     if taal in VERSCHIJNT:
         boek["datePublished"] = VERSCHIJNT[taal]
-    links = [d['winkels'][w] for w, _ in WINKELS if d['winkels'].get(w)]
+    links = [d['winkels'][w] for w, naam in WINKELS if naam and d['winkels'].get(w)]
     if links:
         boek["bookFormat"] = "https://schema.org/EBook"
-        boek["offers"] = [{"@type": "Offer", "url": l, "price": PRIJS, "priceCurrency": "EUR",
+        boek["offers"] = [{"@type": "Offer", "url": l, "price": PRIJS, "priceCurrency": VALUTA[taal],
                            "availability": "https://schema.org/InStock"} for l in links]
     return '<script type="application/ld+json">%s</script>' % json.dumps(boek, ensure_ascii=False)
 
 
 def winkelknoppen(taal, d):
     knoppen = ''.join('<a class="nora-knop" href="%s" target="_blank" rel="noopener">%s</a>'
-                      % (e(d['winkels'][w]), e(KNOP[taal] % naam))
+                      % (e(d['winkels'][w]), e(KNOP[taal] % naam if naam else ANDERE[taal]))
                       for w, naam in WINKELS if d['winkels'].get(w))
     return '<div class="nora-winkels">%s</div>\n' % knoppen if knoppen else ''
 
