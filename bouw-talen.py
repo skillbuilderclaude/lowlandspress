@@ -283,6 +283,8 @@ def recensieblok(taal):
 # Het blok verdwijnt vanzelf: KERST_TOT staat als data-attribuut in de HTML en een
 # klein script verbergt het vanaf die dag. Na afloop KERST op {} zetten en opnieuw bouwen.
 KERST_TOT = '2027-01-04'
+# Duits loopt langer: Das Haus sieht alles staat in de winkels t/m 31-1-2027 op 0,99.
+KERST_TOT_TAAL = {'de': '2027-02-01'}
 KERST = {
  'nl': ('KERSTAANBIEDING · T/M 3 JANUARI', 'Begin bij dossier 01 voor €0,99.',
         'Het Huis Weet Het, het eerste deel van de Thorne-thrillers, kost als e-book tijdelijk '
@@ -296,12 +298,11 @@ KERST = {
         'is $2.99. For anyone who found an e-reader or a gift card under the tree.',
         [(1, 'The House Never Lies · $0.99'), (6, 'Familiar Face · $2.99')],
         'Sale price for the ebooks, on Amazon and other stores. Paperbacks keep their regular price.'),
- 'de': ('WEIHNACHTSANGEBOT · BIS 3. JANUAR', 'Fangen Sie mit Akte 01 an, für 0,99 €.',
-        'Das Haus sieht alles, der erste Thorne-Thriller, kostet als E-Book für kurze Zeit 0,99 € '
-        'statt 4,99 €. Der neueste Band, Bekanntes Gesicht, kostet 2,99 €. Für alle, die einen '
-        'E-Reader oder einen Gutschein unter dem Baum gefunden haben.',
-        [(1, 'Das Haus sieht alles · 0,99 €'), (6, 'Bekanntes Gesicht · 2,99 €')],
-        'Aktionspreis für die E-Books, bei Amazon und in anderen Shops. Taschenbücher behalten ihren regulären Preis.'),
+ 'de': ('JANUAR-ANGEBOT · BIS 31. JANUAR', 'Fangen Sie mit Akte 01 an, für 0,99 €.',
+        'Das Haus sieht alles, der erste Thorne-Thriller, kostet als E-Book bis 31. Januar 0,99 € '
+        'statt 4,99 €.',
+        [(1, 'Thalia / tolino · 0,99 €', 'thalia'), (1, 'Amazon · 0,99 €')],
+        'Aktionspreis für das E-Book, in allen Shops gleich. Taschenbücher behalten ihren regulären Preis.'),
  'es': ('OFERTA DE NAVIDAD · HASTA EL 3 DE ENERO', 'Empieza por el expediente 01 por 0,99 €.',
         'La Casa Lo Ve Todo, el primer thriller de Thorne, cuesta 0,99 € en ebook por tiempo '
         'limitado, en lugar de 4,99 €. Para quien haya encontrado un lector electrónico o una '
@@ -315,9 +316,17 @@ KERST = {
 KERST_REGEL = {
  'nl': ('Kerstaanbieding t/m 3 januari', 'Het Huis Weet Het als e-book voor €0,99'),
  'en': ('Christmas offer until 3 January', 'The House Never Lies, $0.99 ebook'),
- 'de': ('Weihnachtsangebot bis 3. Januar', 'Das Haus sieht alles als E-Book für 0,99 €'),
+ 'de': ('Angebot bis 31. Januar', 'Das Haus sieht alles als E-Book für 0,99 €'),
  'es': ('Oferta de Navidad hasta el 3 de enero', 'La Casa Lo Ve Todo en ebook por 0,99 €'),
 }
+
+
+THALIA = json.load(open(os.path.join(HIER, '_thalia.json'), encoding='utf-8'))
+
+
+def thalia(n):
+    nummer = THALIA.get(str(n))
+    return 'https://www.thalia.de/shop/home/artikeldetails/' + nummer if nummer else None
 
 
 def kerstregel(taal):
@@ -325,7 +334,7 @@ def kerstregel(taal):
         return ''
     kop, tekst = KERST_REGEL[taal]
     return ('<a class="kerstregel" href="#kerst" data-tot="%s"><strong>%s</strong><span>%s</span></a>'
-            % (KERST_TOT, e(kop), e(tekst)))
+            % (KERST_TOT_TAAL.get(taal, KERST_TOT), e(kop), e(tekst)))
 
 
 def kerstblok(taal):
@@ -337,8 +346,9 @@ def kerstblok(taal):
     eyebrow, kop, tekst, knoppen, klein = d
     per_n = {b['n']: b for b in BOEKEN if b['n'] not in EXTRA}
     links = []
-    for i, (n, label) in enumerate(knoppen):
-        adres = (per_n[n]['ed'][taal].get('links') or {}).get('amazon')
+    for i, (n, label, *winkel) in enumerate(knoppen):
+        adres = (thalia(n) if winkel == ['thalia']
+                 else (per_n[n]['ed'][taal].get('links') or {}).get('amazon'))
         if not adres:
             continue
         links.append('<a class="%s" href="%s" target="_blank" rel="noreferrer">%s<span aria-hidden="true"> ↗</span></a>'
@@ -348,7 +358,7 @@ def kerstblok(taal):
             '<div class="kerst-knoppen">%s</div><p class="kerst-klein">%s</p></section>'
             '<script>document.querySelectorAll("[data-tot]").forEach(function(k){'
             'if(new Date()>=new Date(k.getAttribute("data-tot")+"T00:00:00"))k.hidden=true;});</script>'
-            % (KERST_TOT, e(eyebrow), e(kop), e(tekst), ''.join(links), e(klein)))
+            % (KERST_TOT_TAAL.get(taal, KERST_TOT), e(eyebrow), e(kop), e(tekst), ''.join(links), e(klein)))
 
 
 def kaart(taal, boek, voor):
@@ -413,6 +423,9 @@ def kaart(taal, boek, voor):
         knoppen.append('<div class="format-group" aria-label="%s">%s</div>'
                        % (e(ui['ebook']), ''.join(uitvoeringen)))
     winkels = []
+    if taal == 'de' and thalia(n):
+        winkels.append('<a href="%s" target="_blank" rel="noreferrer">Thalia / tolino<svg class="pijl" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2.6 7.4 7.4 2.6M3.8 2.6h3.6v3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+                       % thalia(n))
     if links.get('overig'):
         winkels.append('<a href="%s" target="_blank" rel="noreferrer">%s<svg class="pijl" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2.6 7.4 7.4 2.6M3.8 2.6h3.6v3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
                        % (links['overig'], e(ui['andereWinkels'])))
