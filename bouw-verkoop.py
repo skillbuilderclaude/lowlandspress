@@ -23,8 +23,7 @@ ACTIE_TOT = {(1, 'de'): '2027-02-01'}  # winkels staan ingepland t/m 31-1-2027
 ACTIE_TOT_GEWOON = '2027-01-04'
 ACTIE = {(1, 'nl'): '€ 0,99', (1, 'en'): '$0.99', (1, 'de'): '€ 0,99', (1, 'es'): '€ 0,99',
          (6, 'nl'): '€ 2,99', (6, 'en'): '$2.99', (6, 'de'): '€ 2,99'}
-THALIA = {1: 'A1080930333', 2: 'A1081344629', 3: 'A1081570223',
-          4: 'A1081855212', 5: 'A1082043328', 6: 'A1082814405'}
+THALIA = {int(k): x for k, x in json.load(open(os.path.join(HIER, '_thalia.json'), encoding='utf-8')).items()}
 
 UI = {
  'nl': dict(verder='Verder lezen?', zin='Dit was het begin van %s. De rest lees je hier:',
