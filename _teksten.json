@@ -291,7 +291,7 @@
       "amazon": "https://www.amazon.de/dp/B0HL5QJB6Q",
       "googleplay": "https://play.google.com/store/books/details?id=LzsLEgAAQBAJ",
       "overig": null,
-      "paperback": null
+      "paperback": "https://www.amazon.de/dp/B0HSD12TVV"
      }
     },
     "es": {
@@ -404,7 +404,7 @@
      "titel": "Rostro conocido",
      "pitch": "El timbre de la vecina pone un nombre al hombre que está en la puerta. Pero no es él.",
      "links": {
-      "amazon": null,
+      "amazon": "https://www.amazon.es/dp/B0HX91GW9T",
       "googleplay": null,
       "overig": null,
       "paperback": "https://www.amazon.es/dp/B0HQV89SQB"
